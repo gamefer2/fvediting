@@ -7,15 +7,19 @@ const CONFIG = {
 };
 
 // ------------------------------------------------------------------ idioma
+const LANGS = ['en', 'es', 'pt', 'fr', 'de'];
 const saved = (() => { try { return localStorage.getItem('fves-site-lang'); } catch (e) { return null; } })();
 const asked = new URLSearchParams(location.search).get('lang');
-let lang = asked === 'en' || asked === 'es' ? asked : saved || ((navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en');
+let lang = LANGS.includes(asked) ? asked : LANGS.includes(saved) ? saved : 'en';
 function setLang(next) {
   lang = next;
-  document.documentElement.dataset.lang = next;
+  // Las paginas legales solo estan en espanol e ingles: en los demas idiomas se muestran en ingles.
+  const shown = document.querySelector(`[lang="${next}"]:not(html)`) ? next : 'en';
+  document.documentElement.dataset.lang = shown;
+  document.documentElement.dataset.img = shown === 'es' ? 'es' : 'en';
   document.documentElement.lang = next;
   document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === next)));
-  const t = document.querySelector(`meta[name="title-${next}"]`);
+  const t = document.querySelector(`meta[name="title-${shown}"]`);
   if (t) document.title = t.content;
   try { localStorage.setItem('fves-site-lang', next); } catch (e) {}
 }

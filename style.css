@@ -16,7 +16,13 @@ h1,h2,h3,p,ul,ol,dl{margin:0}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 
 /* idioma: el contenido lleva las dos versiones y solo se ve la activa */
-html[data-lang="es"] [lang="en"]:not(html), html[data-lang="en"] [lang="es"]:not(html){display:none!important}
+html:not([data-lang="es"]) [lang="es"]:not(html):not(img){display:none!important}
+html:not([data-lang="en"]) [lang="en"]:not(html):not(img){display:none!important}
+html:not([data-lang="pt"]) [lang="pt"]:not(html):not(img){display:none!important}
+html:not([data-lang="fr"]) [lang="fr"]:not(html):not(img){display:none!important}
+html:not([data-lang="de"]) [lang="de"]:not(html):not(img){display:none!important}
+html:not([data-img="es"]) img[lang="es"]{display:none!important}
+html:not([data-img="en"]) img[lang="en"]{display:none!important}
 
 .wrap{width:min(var(--wrap),calc(100% - 48px));margin:0 auto}
 
