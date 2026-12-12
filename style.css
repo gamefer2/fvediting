@@ -96,11 +96,19 @@ section{scroll-margin-top:80px}
 
 /* ---------- precio ---------- */
 .pricing{padding:80px 0}
-.pricing .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:56px;align-items:start}
+.pricing .wrap{display:block}
+.pricing .intro{max-width:720px}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px;align-items:stretch}
+.plan{display:flex;flex-direction:column}
+.plan ul{flex:1;align-content:start}
+.plan h3{font:20px/1.2 var(--display);margin:0 0 10px}
+.plan.best{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.pricing .soon,.pricing .note{margin-top:16px}
+.pricing .trial{color:var(--mint);font-weight:650;margin-top:12px}
 .pricing .intro p{color:#cfc9e6;margin-top:14px;max-width:44ch}
 .plan{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:30px}
-.plan .price{font:64px/1 var(--display);letter-spacing:-.03em}
-.plan .price small{font:500 17px var(--body);color:var(--muted);letter-spacing:0;margin-left:6px}
+.plan .price{font:40px/1 var(--display);letter-spacing:-.03em}
+.plan .price small{display:block;margin:6px 0 0;font:500 15px var(--body);color:var(--muted);letter-spacing:0}
 .plan .trial{color:var(--mint);font-weight:650;margin-top:10px}
 .plan ul{margin:22px 0 26px;padding:0;list-style:none;display:grid;gap:10px;color:#d6d1ea;font-size:16px}
 .plan li{padding-left:26px;position:relative}
@@ -147,7 +155,8 @@ section{scroll-margin-top:80px}
 @media (max-width:960px){
   .nav{display:none}
   .hero{padding-top:44px}
-  .hero .wrap,.feature .wrap,.feature:nth-of-type(even) .wrap,.local .wrap,.pricing .wrap{grid-template-columns:1fr;gap:32px}
+  .hero .wrap,.feature .wrap,.feature:nth-of-type(even) .wrap,.local .wrap{grid-template-columns:1fr;gap:32px}
+  .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
   .feature:nth-of-type(even) .copy{order:0}
   .more dl{grid-template-columns:1fr 1fr}
   .strip .wrap{grid-template-columns:1fr 1fr}
@@ -164,3 +173,5 @@ section{scroll-margin-top:80px}
   .foot nav{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+@media (max-width:560px){.plans{grid-template-columns:1fr}}

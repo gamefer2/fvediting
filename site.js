@@ -2,8 +2,10 @@
 // ------------------------------------------------------------------ CONFIGURACIÓN
 // Rellena estos enlaces cuando los tengas. Mientras estén vacíos, los botones avisan de que llega pronto.
 const CONFIG = {
-  descarga: '',   // enlace al instalador, p. ej. https://github.com/USUARIO/fvediting-studio/releases/latest
-  compra: '',     // enlace de compra de la membresía (Dodo Payments)
+  descarga: 'https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-Setup.exe',   // instalador (GitHub Releases)
+  compra_sencilla: 'https://checkout.dodopayments.com/buy/pdt_0Nts9TmxBeWRkSrnNYqBx?quantity=1',  // enlaces de compra de Dodo Payments (modo real) de cada plan
+  compra_pro: 'https://checkout.dodopayments.com/buy/pdt_0Nts9NXWxeeROIST8RWas?quantity=1',
+  compra_siempre: 'https://checkout.dodopayments.com/buy/pdt_0Nts9TZDmhBE5NMv7mBFs?quantity=1',
 };
 
 // ------------------------------------------------------------------ idioma
@@ -33,7 +35,7 @@ document.querySelectorAll('[data-link]').forEach(a => {
   a.href = '#precio';
   a.addEventListener('click', () => document.querySelectorAll('.soon').forEach(s => s.classList.add('on')));
 });
-if (!CONFIG.descarga && !CONFIG.compra) document.querySelectorAll('.soon').forEach(s => s.classList.add('on'));
+if (!CONFIG.descarga && !CONFIG.compra_pro) document.querySelectorAll('.soon').forEach(s => s.classList.add('on'));
 
 // ------------------------------------------------------------------ tira de la línea de tiempo
 // Un video real de 9:50 que la app dejó en 7:54. Los huecos (silencios) se cierran una vez al verla.
