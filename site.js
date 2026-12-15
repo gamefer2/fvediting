@@ -1,81 +1,177 @@
 'use strict';
 // ------------------------------------------------------------------ CONFIGURACIÓN
-// Rellena estos enlaces cuando los tengas. Mientras estén vacíos, los botones avisan de que llega pronto.
 const CONFIG = {
-  descarga: 'https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-Setup.exe',   // instalador (GitHub Releases)
-  compra_sencilla: 'https://checkout.dodopayments.com/buy/pdt_0Nts9TmxBeWRkSrnNYqBx?quantity=1',  // enlaces de compra de Dodo Payments (modo real) de cada plan
+  descarga: 'https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-Setup.exe',
+  compra_sencilla: 'https://checkout.dodopayments.com/buy/pdt_0Nts9TmxBeWRkSrnNYqBx?quantity=1',
   compra_pro: 'https://checkout.dodopayments.com/buy/pdt_0Nts9NXWxeeROIST8RWas?quantity=1',
   compra_siempre: 'https://checkout.dodopayments.com/buy/pdt_0Nts9TZDmhBE5NMv7mBFs?quantity=1',
 };
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ------------------------------------------------------------------ idioma
 const LANGS = ['en', 'es', 'pt', 'fr', 'de'];
 const saved = (() => { try { return localStorage.getItem('fves-site-lang'); } catch (e) { return null; } })();
 const asked = new URLSearchParams(location.search).get('lang');
-let lang = LANGS.includes(asked) ? asked : LANGS.includes(saved) ? saved : 'en';
+const guess = (navigator.language || 'en').slice(0, 2);
+let lang = LANGS.includes(asked) ? asked : LANGS.includes(saved) ? saved : LANGS.includes(guess) ? guess : 'en';
 function setLang(next) {
   lang = next;
-  // Las paginas legales solo estan en espanol e ingles: en los demas idiomas se muestran en ingles.
-  const shown = document.querySelector(`[lang="${next}"]:not(html)`) ? next : 'en';
-  document.documentElement.dataset.lang = shown;
-  document.documentElement.dataset.img = shown === 'es' ? 'es' : 'en';
+  document.documentElement.dataset.lang = next;
   document.documentElement.lang = next;
   document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === next)));
-  const t = document.querySelector(`meta[name="title-${shown}"]`);
+  const t = document.querySelector(`meta[name="title-${next}"]`);
   if (t) document.title = t.content;
+  // videos: solo hay español e inglés
+  const v = next === 'es' ? 'es' : 'en';
+  document.querySelectorAll('video.langvid').forEach(el => {
+    const src = el.dataset[v], poster = el.dataset['poster' + v.toUpperCase()[0] + v.slice(1)];
+    if (poster) el.poster = poster;
+    if (!el.getAttribute('src') || !el.src.endsWith(src)) {
+      const auto = el.autoplay;
+      if (el.preload === 'none' && !el.getAttribute('src')) el.dataset.pending = src; else { el.src = src; if (auto) el.play().catch(() => {}); }
+    }
+  });
+  caption.words = WORDS[next] || WORDS.en;
   try { localStorage.setItem('fves-site-lang', next); } catch (e) {}
 }
-setLang(lang);
+const WORDS = {
+  es: 'Hoy les cuento cómo pasé de cero a diez mil suscriptores',
+  en: 'Today I tell you how I went from zero to ten thousand subscribers',
+  pt: 'Hoje eu conto como passei de zero a dez mil inscritos',
+  fr: 'Je vous raconte comment je suis passé de zéro à dix mille abonnés',
+  de: 'Heute erzähle ich, wie ich von null auf zehntausend Abonnenten kam',
+};
+const caption = {words: WORDS.en};
 document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
 
-// ------------------------------------------------------------------ enlaces
-document.querySelectorAll('[data-link]').forEach(a => {
-  const url = CONFIG[a.dataset.link];
-  if (url) { a.href = url; return; }
-  a.href = '#precio';
-  a.addEventListener('click', () => document.querySelectorAll('.soon').forEach(s => s.classList.add('on')));
+// el tutorial carga solo cuando se va a ver
+document.querySelectorAll('video.langvid[preload="none"]').forEach(el => {
+  const load = () => { if (el.dataset.pending) { el.src = el.dataset.pending; delete el.dataset.pending; } };
+  el.addEventListener('play', load, {once: true});
+  el.addEventListener('pointerdown', load, {once: true});
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { load(); o.disconnect(); } }, {rootMargin: '400px'}).observe(el);
 });
-if (!CONFIG.descarga && !CONFIG.compra_pro) document.querySelectorAll('.soon').forEach(s => s.classList.add('on'));
 
-// ------------------------------------------------------------------ tira de la línea de tiempo
-// Un video real de 9:50 que la app dejó en 7:54. Los huecos (silencios) se cierran una vez al verla.
-const strip = document.querySelector('.strip');
-if (strip) {
-  const track = strip.querySelector('.track');
-  const plan = [9, 2, 6, 1.4, 11, 3, 5, 1, 8, 2.6, 7, 1.2, 10, 2, 6, 1.8, 9];
-  let seed = 7;
-  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
-  plan.forEach((w, i) => {
-    const el = document.createElement('span');
-    el.className = i % 2 ? 'gap' : 'seg';
-    el.style.setProperty('--w', w);
-    if (!(i % 2)) for (let k = 0; k < Math.round(w * 2.4); k++) {
-      const bar = document.createElement('i');
-      bar.style.setProperty('--h', `${22 + Math.round(rnd() * 70)}%`);
-      el.append(bar);
-    }
-    track.append(el);
-  });
-  const after = strip.querySelector('.after .n');
-  const run = () => {
-    strip.classList.add('done');
-    const from = 590, to = 474, t0 = performance.now();
-    const tick = now => {
-      const p = Math.min(1, (now - t0) / 900), v = Math.round(from - (from - to) * (1 - Math.pow(1 - p, 3)));
-      after.textContent = `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`;
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { strip.classList.add('done'); after.textContent = '7:54'; }
-  else new IntersectionObserver((entries, obs) => {
-    if (entries.some(e => e.isIntersecting)) { obs.disconnect(); setTimeout(run, 500); }
-  }, {threshold: 0.6}).observe(strip);
-}
+// ------------------------------------------------------------------ enlaces
+document.querySelectorAll('[data-link]').forEach(a => { const url = CONFIG[a.dataset.link]; if (url) a.href = url; });
 document.querySelectorAll('[data-year]').forEach(e => e.textContent = new Date().getFullYear());
 
-// ------------------------------------------------------------------ aparición suave al bajar
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: 0.12});
-  document.querySelectorAll('.step-list li, .feat, .minis li, .kind-grid figure, .nc-card, .plan').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+// ------------------------------------------------------------------ barra superior
+const topBar = document.querySelector('.top');
+const onScrollTop = () => topBar.classList.toggle('solid', scrollY > innerHeight * 0.75 && !inStory());
+const storyEl = document.querySelector('.story');
+function inStory() { const r = storyEl.getBoundingClientRect(); return r.top <= 0 && r.bottom >= innerHeight; }
+
+// ------------------------------------------------------------------ héroe: rejilla en perspectiva
+const cv = document.querySelector('.hero-grid'), hero = document.querySelector('.hero');
+let heroOn = true;
+if (cv && !reduce) {
+  const g = cv.getContext('2d');
+  let w = 0, h = 0, dpr = Math.min(2, devicePixelRatio || 1);
+  const size = () => { w = cv.clientWidth; h = cv.clientHeight; cv.width = w * dpr; cv.height = h * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener('resize', size);
+  const dots = Array.from({length: 70}, () => ({x: Math.random(), y: Math.random(), s: Math.random() * 1.6 + .4, v: Math.random() * .0006 + .0002}));
+  let last = 0;
+  const draw = now => {
+    if (heroOn) {
+      if (now - last > 33) {
+        last = now; g.clearRect(0, 0, w, h);
+        const hz = h * .58, t = (now / 1000) % 1;
+        g.lineWidth = 1;
+        for (let i = 0; i < 16; i++) {                         // líneas horizontales que se acercan
+          const k = (i + t) / 16, y = hz + (h - hz) * k * k;
+          g.strokeStyle = `rgba(80,150,255,${0.05 + k * 0.22})`; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke();
+        }
+        for (let i = -14; i <= 14; i++) {                      // líneas hacia el horizonte
+          g.strokeStyle = 'rgba(80,150,255,.13)'; g.beginPath(); g.moveTo(w / 2 + i * w * .012, hz); g.lineTo(w / 2 + i * w * .16, h); g.stroke();
+        }
+        const fade = g.createLinearGradient(0, hz - 40, 0, hz + 120);
+        fade.addColorStop(0, 'rgba(6,15,36,1)'); fade.addColorStop(1, 'rgba(6,15,36,0)');
+        g.fillStyle = fade; g.fillRect(0, hz - 40, w, 160);
+        for (const d of dots) {                               // polvo de luz
+          d.y -= d.v; if (d.y < 0) d.y = 1;
+          g.fillStyle = `rgba(150,200,255,${0.25 + 0.5 * Math.sin(now / 900 + d.x * 9) ** 2})`;
+          g.beginPath(); g.arc(d.x * w, d.y * hz, d.s, 0, 7); g.fill();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  };
+  requestAnimationFrame(draw);
+  new IntersectionObserver(es => { heroOn = es[0].isIntersecting; }).observe(hero);
+}
+// inclinación del equipo con el ratón
+const device = document.querySelector('.device');
+if (device && !reduce && matchMedia('(pointer:fine)').matches) {
+  hero.addEventListener('pointermove', e => {
+    const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+    device.style.transform = `rotateY(${-14 + x * 10}deg) rotateX(${6 - y * 8}deg) rotateZ(.6deg)`;
+  });
+  hero.addEventListener('pointerleave', () => { device.style.transform = ''; });
+}
+
+// ------------------------------------------------------------------ historia: el video se edita al bajar
+const frame = document.querySelector('.frame'), clip = document.querySelector('.clip'), tl = document.querySelector('.timeline');
+const steps = [...document.querySelectorAll('.step')], railDots = [...document.querySelectorAll('.readout .rail i')];
+const tAfter = document.querySelector('.t-after'), capEl = document.querySelector('.cap span'), head = document.querySelector('.tl-head');
+// línea de tiempo con huecos de silencio
+const plan = [9, 2, 6, 1.4, 11, 3, 5, 1, 8, 2.6, 7, 1.2, 10, 2, 6, 1.8, 9];
+let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+const track = tl.querySelector('.tl-track');
+plan.forEach((w, i) => {
+  const el = document.createElement('span'); el.className = i % 2 ? 'gap' : 'seg'; el.style.setProperty('--w', w);
+  if (!(i % 2)) for (let k = 0; k < Math.round(w * 2.2); k++) { const b = document.createElement('i'); b.style.setProperty('--h', `${20 + Math.round(rnd() * 72)}%`); el.append(b); }
+  track.append(el);
+});
+const fmt = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+let lastStep = -1;
+function story() {
+  const r = storyEl.getBoundingClientRect(), total = r.height - innerHeight;
+  const p = Math.min(1, Math.max(0, -r.top / total));
+  const n = steps.length, s = Math.min(n - 1, Math.floor(p * n)), sub = p * n - s;
+  if (s !== lastStep) {
+    steps.forEach((el, i) => el.classList.toggle('on', i === s));
+    railDots.forEach((el, i) => el.classList.toggle('on', i <= s));
+    lastStep = s;
+  }
+  const cut = s > 0 || sub > .3;
+  tl.classList.toggle('cut', cut);
+  const k = s > 0 ? 1 : Math.min(1, Math.max(0, (sub - .3) / .5));
+  tAfter.textContent = fmt(590 - 116 * (1 - Math.pow(1 - k, 3)));
+  head.style.setProperty('--p', `${p * 99}%`);
+  // zoom alternado entre las dos personas: se marca la zona y luego la cámara entra
+  const zooming = s === 1, A = sub < .5, inZoom = zooming && (sub % .5) > .22;
+  frame.classList.toggle('boxed', zooming && !inZoom);
+  if (zooming) {
+    frame.style.setProperty('--bx', A ? '6%' : '42%'); frame.style.setProperty('--by', '14%');
+    frame.style.setProperty('--bw', '52%'); frame.style.setProperty('--bh', '74%');
+    frame.querySelector('.zoombox b').textContent = (A ? 'A' : 'B') + ' · 125 %';
+  }
+  clip.style.setProperty('--z', inZoom ? 1.32 : 1);
+  clip.style.setProperty('--ox', inZoom ? (A ? '22%' : '78%') : '50%');
+  clip.style.setProperty('--oy', '48%');
+  // subtítulos palabra a palabra
+  frame.classList.toggle('subs', s === 2 || s === 3);
+  if (s === 2 || s === 3) {
+    const words = caption.words.split(' '), q = s === 2 ? sub : 1, i = Math.min(words.length - 1, Math.floor(q * words.length));
+    const start = Math.floor(i / 3) * 3, chunk = words.slice(start, start + 3);
+    capEl.innerHTML = chunk.map((w, j) => start + j === i ? `<b>${w}</b>` : w).join(' ');
+  }
+  // vertical con el encuadre siguiendo a quien habla
+  frame.classList.toggle('tall', s >= 3);
+  frame.style.setProperty('--fx', sub < .5 || s === 4 ? '30%' : '70%');
+  frame.classList.toggle('finished', s === 4 && sub > .35);
+  onScrollTop();
+}
+addEventListener('scroll', () => requestAnimationFrame(story), {passive: true});
+addEventListener('resize', story);
+setLang(lang);
+story();
+
+// ------------------------------------------------------------------ aparición suave
+if (!reduce && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .12});
+  document.querySelectorAll('.sec-head, .feat-grid li, .trust li, .plan, .faq details, .player, .req table, .final h2').forEach((el, i) => {
+    el.classList.add('reveal'); el.style.transitionDelay = `${(i % 3) * 70}ms`; io.observe(el);
+  });
 }
