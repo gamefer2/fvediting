@@ -1,6 +1,6 @@
 {
-  "version": "3.3.1",
-  "url": "https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-Setup.exe",
-  "notas_es": "Efectos con tarjetas y vista previa en vivo, video encima con croma y fondo congelado, deshacer y rehacer, hasta 10 Shorts, 30 FPS y arreglos.",
-  "notas_en": "Effect cards with live preview, video on top with chroma key and freeze, undo and redo, up to 10 Shorts, 30 FPS and fixes."
+ "version": "3.4.0",
+ "url": "https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-Setup.exe",
+ "notas_es": "Más de 45 fuentes y tus propias fuentes, vista solo vertical, nuevo diseño, varias pistas de audio unidas solas y la ventana de abrir video siempre delante.",
+ "notas_en": "45+ fonts plus your own, vertical-only preview, new design, multiple audio tracks merged automatically and the open-video window always in front."
 }
