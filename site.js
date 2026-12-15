@@ -73,3 +73,9 @@ if (strip) {
   }, {threshold: 0.6}).observe(strip);
 }
 document.querySelectorAll('[data-year]').forEach(e => e.textContent = new Date().getFullYear());
+
+// ------------------------------------------------------------------ aparición suave al bajar
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: 0.12});
+  document.querySelectorAll('.step-list li, .feat, .minis li, .kind-grid figure, .nc-card, .plan').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+}
