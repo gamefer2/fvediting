@@ -87,7 +87,7 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--pulse),var(--sign
 .story-pin{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
 .story-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center;padding-top:40px}
 .kicker{font:600 13px var(--body);color:var(--pulse);letter-spacing:.02em;margin-bottom:14px}
-.story h2,.sec-head h2,.trust h2,.final h2,.pricing h2,.faq h2,.req h2{font:700 clamp(30px,3.6vw,46px)/1.08 var(--display);letter-spacing:-.03em}
+.story h2,.sec-head h2,.trust h2,.final h2,.pricing h2,.faq h2,.req h2,.help h2{font:700 clamp(30px,3.6vw,46px)/1.08 var(--display);letter-spacing:-.03em}
 .steps{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:6px}
 .step{display:flex;gap:16px;padding:14px 16px;border-radius:14px;opacity:.38;transition:opacity .4s,background .4s,transform .4s var(--ease)}
 .step .n{font:600 13px var(--display);color:var(--pulse);padding-top:4px;min-width:26px}
@@ -252,3 +252,27 @@ section.tutorial,section.features,section.trust,section.pricing,section.req,sect
 .macdlg-win{margin:0!important;font-size:.9rem;text-align:center}
 .macdlg-win a{color:#1d4fd8}
 @media (max-width:520px){.macdlg-opts{grid-template-columns:1fr}.macdlg{padding:26px 20px 18px}}
+
+/* ------------------------------------------------------------------ ayuda para instalar */
+.help{padding:90px 0;scroll-margin-top:70px}
+.help h2{text-align:center}
+.help-sub{text-align:center;color:var(--muted,#55627f);max-width:640px;margin:10px auto 26px}
+.help-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:26px}
+.help-tabs button{border:1px solid #d6deee;background:#fff;color:#0b1a3a;font:inherit;font-weight:650;padding:10px 26px;border-radius:999px;cursor:pointer}
+.help-tabs button[aria-selected="true"]{background:#1d4fd8;border-color:#1d4fd8;color:#fff}
+.help-tabs button:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+.help-panel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:30px;align-items:start}
+.help-panel[hidden]{display:none}
+.help-video video{width:100%;aspect-ratio:16/9;border-radius:18px;background:#060f24;box-shadow:0 20px 50px rgba(6,15,36,.25);display:block}
+.help-list details{background:#fff;border:1px solid #e1e7f2;border-radius:14px;margin-bottom:10px}
+.help-list summary{cursor:pointer;padding:15px 18px;font-weight:650;list-style:none;position:relative;padding-right:40px}
+.help-list summary::-webkit-details-marker{display:none}
+.help-list summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:22px;color:#6b7896}
+.help-list details[open] summary::after{content:"–"}
+.help-list .ans{padding:0 18px 16px;color:#40507a;line-height:1.55}
+.cmd{display:flex;gap:8px;align-items:stretch;margin-top:12px}
+.cmd code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;background:#0b1530;color:#cfe0ff;border-radius:10px;padding:10px 12px;font-size:13px}
+.cmd .copy{border:0;border-radius:10px;background:#1d4fd8;color:#fff;font:inherit;font-weight:650;padding:0 14px;cursor:pointer}
+.help-more{text-align:center;margin-top:24px;color:#40507a}
+.help-more a,.macdlg-win a{color:#1d4fd8}
+@media (max-width:860px){.help-panel{grid-template-columns:minmax(0,1fr)}}

@@ -197,3 +197,29 @@ if (!reduce && 'IntersectionObserver' in window) {
     el.classList.add('reveal'); el.style.transitionDelay = `${(i % 3) * 70}ms`; io.observe(el);
   });
 }
+
+// ------------------------------------------------------------------ ayuda para instalar
+const helpTabs = document.querySelectorAll('.help-tabs [data-tab]');
+function helpShow(which) {
+  helpTabs.forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === which)));
+  document.querySelectorAll('.help-panel').forEach(p => {
+    const on = p.dataset.panel === which;
+    p.hidden = !on;
+    if (!on) p.querySelectorAll('video').forEach(v => v.pause());
+  });
+}
+helpTabs.forEach(b => b.addEventListener('click', () => helpShow(b.dataset.tab)));
+if (typeof isMac !== 'undefined' && isMac) helpShow('mac');
+document.querySelectorAll('[data-help]').forEach(a => a.addEventListener('click', () => {
+  helpShow(a.dataset.help);
+  const d = document.getElementById('macDialog'); if (d && d.open) d.close();
+}));
+document.querySelectorAll('button.copy').forEach(b => b.addEventListener('click', async () => {
+  const text = b.dataset.copy, label = b.innerHTML;
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e2) {} ta.remove();
+  }
+  b.textContent = '✓'; setTimeout(() => { b.innerHTML = label; }, 1600);
+}));
