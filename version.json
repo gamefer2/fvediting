@@ -1,6 +1,7 @@
 {
- "version": "3.4.0",
+ "version": "3.6.0",
  "url": "https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-Setup.exe",
- "notas_es": "Más de 45 fuentes y tus propias fuentes, vista solo vertical, nuevo diseño, varias pistas de audio unidas solas y la ventana de abrir video siempre delante.",
- "notas_en": "45+ fonts plus your own, vertical-only preview, new design, multiple audio tracks merged automatically and the open-video window always in front."
+ "instalador": "https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-Setup.exe",
+ "notas_es": "Interfaz nueva más fácil, video tutorial dentro de la app, vista previa ligera automática para videos pesados, zooms alternados, recorte vertical que sigue el zoom, subtítulos por pista, modo noche y actualización con un clic.",
+ "notas_en": "Easier new interface, built-in video tutorial, automatic light preview for heavy videos, alternating zooms, vertical crop that follows the zoom, per-track subtitles, night mode and one-click update."
 }
