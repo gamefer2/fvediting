@@ -2,6 +2,9 @@
 // ------------------------------------------------------------------ CONFIGURACIÓN
 const CONFIG = {
   descarga: 'https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-Setup.exe',
+  descarga_windows: 'https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-Setup.exe',
+  descarga_mac_arm: 'https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-mac-arm64.dmg',
+  descarga_mac_intel: 'https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-mac-x86_64.dmg',
   compra_sencilla: 'https://checkout.dodopayments.com/buy/pdt_0Nts9TmxBeWRkSrnNYqBx?quantity=1',
   compra_pro: 'https://checkout.dodopayments.com/buy/pdt_0Nts9NXWxeeROIST8RWas?quantity=1',
   compra_siempre: 'https://checkout.dodopayments.com/buy/pdt_0Nts9TZDmhBE5NMv7mBFs?quantity=1',
@@ -54,6 +57,25 @@ document.querySelectorAll('video.langvid[preload="none"]').forEach(el => {
 
 // ------------------------------------------------------------------ enlaces
 document.querySelectorAll('[data-link]').forEach(a => { const url = CONFIG[a.dataset.link]; if (url) a.href = url; });
+
+// ------------------------------------------------------------------ Mac: elegir chip Apple o Intel
+const ua = navigator.userAgent || '';
+const isMac = /Macintosh|Mac OS X/.test(ua) && !(navigator.maxTouchPoints > 1);   // los iPad tambien dicen "Macintosh"
+const macDlg = document.getElementById('macDialog');
+if (isMac && macDlg && macDlg.showModal) {
+  document.querySelectorAll('a[data-link="descarga"]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    macDlg.showModal();
+  }));
+  macDlg.addEventListener('click', e => { if (e.target === macDlg) macDlg.close(); });
+  // Chrome y Edge dicen la arquitectura real; Safari siempre dice Intel, asi que alli no se marca ninguna.
+  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+    navigator.userAgentData.getHighEntropyValues(['architecture']).then(v => {
+      const arch = v.architecture === 'arm' ? 'arm' : v.architecture === 'x86' ? 'intel' : '';
+      macDlg.querySelectorAll('[data-arch]').forEach(b => b.classList.toggle('primary', !arch ? b.dataset.arch === 'arm' : b.dataset.arch === arch));
+    }).catch(() => {});
+  }
+}
 document.querySelectorAll('[data-year]').forEach(e => e.textContent = new Date().getFullYear());
 
 // ------------------------------------------------------------------ barra superior

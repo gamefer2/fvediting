@@ -230,3 +230,25 @@ section.tutorial,section.features,section.trust,section.pricing,section.req,sect
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* ------------------------------------------------------------------ descarga para Mac */
+.macdlg{width:min(560px,calc(100vw - 32px));border:0;border-radius:22px;padding:30px 30px 22px;color:#0b1a3a;background:#fff;
+  box-shadow:0 30px 80px rgba(6,15,36,.35)}
+.macdlg::backdrop{background:rgba(6,15,36,.55);backdrop-filter:blur(6px)}
+.macdlg h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:1.45rem}
+.macdlg h2 svg{width:26px;height:26px;fill:currentColor}
+.macdlg p{margin:0 0 18px;color:#40507a;line-height:1.5}
+.macdlg-close{position:absolute;top:12px;right:14px;margin:0}
+.macdlg-close button{border:0;background:none;font-size:28px;line-height:1;color:#7a88a8;cursor:pointer;padding:4px 8px;border-radius:10px}
+.macdlg-close button:hover,.macdlg-close button:focus-visible{background:#eef2fa;color:#0b1a3a}
+.macdlg-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+.macdlg-opts .btn{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;min-height:74px;padding:14px 18px;width:100%}
+.macdlg-opts .btn small{font-size:.8rem;font-weight:500;opacity:.75}
+.macdlg-opts .btn:not(.primary){background:#f3f6fc;color:#0b1a3a;border:1px solid #dbe3f2}
+.macdlg-help{background:#f6f8fd;border-radius:14px;padding:14px 18px 6px;margin-bottom:14px}
+.macdlg-help h3{margin:0 0 6px;font-size:.95rem}
+.macdlg-help ol{margin:0;padding-left:20px;color:#40507a;font-size:.92rem;line-height:1.5}
+.macdlg-help li{margin-bottom:8px}
+.macdlg-win{margin:0!important;font-size:.9rem;text-align:center}
+.macdlg-win a{color:#1d4fd8}
+@media (max-width:520px){.macdlg-opts{grid-template-columns:1fr}.macdlg{padding:26px 20px 18px}}
