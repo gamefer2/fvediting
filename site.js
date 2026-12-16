@@ -58,25 +58,62 @@ document.querySelectorAll('video.langvid[preload="none"]').forEach(el => {
 // ------------------------------------------------------------------ enlaces
 document.querySelectorAll('[data-link]').forEach(a => { const url = CONFIG[a.dataset.link]; if (url) a.href = url; });
 
-// ------------------------------------------------------------------ Mac: elegir chip Apple o Intel
+// ------------------------------------------------------------------ descarga segun el equipo
 const ua = navigator.userAgent || '';
-const isMac = /Macintosh|Mac OS X/.test(ua) && !(navigator.maxTouchPoints > 1);   // los iPad tambien dicen "Macintosh"
+const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);  // los iPad dicen "Macintosh"
+const isMac = /Macintosh|Mac OS X/.test(ua) && !isMobile;
 const macDlg = document.getElementById('macDialog');
-if (isMac && macDlg && macDlg.showModal) {
-  document.querySelectorAll('a[data-link="descarga"]').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault();
-    macDlg.showModal();
-  }));
-  macDlg.addEventListener('click', e => { if (e.target === macDlg) macDlg.close(); });
-  // Chrome y Edge dicen la arquitectura real; Safari siempre dice Intel, asi que alli no se marca ninguna.
-  if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
-    navigator.userAgentData.getHighEntropyValues(['architecture']).then(v => {
-      const arch = v.architecture === 'arm' ? 'arm' : v.architecture === 'x86' ? 'intel' : '';
-      macDlg.querySelectorAll('[data-arch]').forEach(b => b.classList.toggle('primary', !arch ? b.dataset.arch === 'arm' : b.dataset.arch === arch));
-    }).catch(() => {});
-  }
+const mobDlg = document.getElementById('mobDialog');
+function openDlg(d) { if (d && d.showModal) { if (!d.open) d.showModal(); return true; } return false; }
+[macDlg, mobDlg].forEach(d => d && d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+document.querySelectorAll('a[data-link="descarga"]').forEach(a => a.addEventListener('click', e => {
+  if (isMobile ? openDlg(mobDlg) : isMac ? openDlg(macDlg) : false) e.preventDefault();
+}));
+// "Tambien para Mac / Windows" debajo de los botones
+document.querySelectorAll('.alt-dl').forEach(p => {
+  if (isMobile) { p.hidden = true; return; }
+  p.querySelector('[data-alt="mac"]').hidden = isMac;
+  p.querySelector('[data-alt="win"]').hidden = !isMac;
+});
+document.querySelectorAll('[data-alt="mac"]').forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  if (mobDlg && mobDlg.open) mobDlg.close();
+  openDlg(macDlg);
+}));
+// Chrome y Edge dicen la arquitectura real; Safari siempre dice Intel, asi que alli se recomienda chip Apple.
+if (macDlg && navigator.userAgentData && navigator.userAgentData.getHighEntropyValues && isMac) {
+  navigator.userAgentData.getHighEntropyValues(['architecture']).then(v => {
+    const arch = v.architecture === 'arm' ? 'arm' : v.architecture === 'x86' ? 'intel' : 'arm';
+    macDlg.querySelectorAll('[data-arch]').forEach(b => b.classList.toggle('primary', b.dataset.arch === arch));
+  }).catch(() => {});
 }
-document.querySelectorAll('[data-year]').forEach(e => e.textContent = new Date().getFullYear());
+// celular: enviarse el enlace para descargar en la computadora
+const SITE = 'https://fveditingstudio.com/';
+const MAIL = {
+  es: ['FVEditing Studio: descargar en mi computadora', 'Descarga FVEditing Studio en tu computadora (Windows o Mac): '],
+  en: ['FVEditing Studio: download on my computer', 'Download FVEditing Studio on your computer (Windows or Mac): '],
+  pt: ['FVEditing Studio: baixar no meu computador', 'Baixe o FVEditing Studio no seu computador (Windows ou Mac): '],
+  fr: ['FVEditing Studio : télécharger sur mon ordinateur', 'Téléchargez FVEditing Studio sur votre ordinateur (Windows ou Mac) : '],
+  de: ['FVEditing Studio: am Computer herunterladen', 'Lade FVEditing Studio am Computer herunter (Windows oder Mac): '],
+};
+async function copyLink(btn) {
+  try { await navigator.clipboard.writeText(SITE); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = SITE; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e2) {} ta.remove(); }
+  if (btn) { const old = btn.innerHTML; btn.textContent = '✓ ' + SITE.replace('https://', ''); setTimeout(() => { btn.innerHTML = old; }, 2200); }
+}
+if (mobDlg) {
+  const mail = mobDlg.querySelector('[data-mob="mail"]');
+  mobDlg.addEventListener('toggle', () => {
+    const m = MAIL[lang] || MAIL.en;
+    mail.href = 'mailto:?subject=' + encodeURIComponent(m[0]) + '&body=' + encodeURIComponent(m[1] + SITE);
+  });
+  mobDlg.querySelector('[data-mob="share"]').addEventListener('click', async e => {
+    const m = MAIL[lang] || MAIL.en;
+    if (navigator.share) { try { await navigator.share({ title: 'FVEditing Studio', text: m[1], url: SITE }); return; } catch (err) { if (err && err.name === 'AbortError') return; } }
+    copyLink(e.currentTarget);
+  });
+  mobDlg.querySelector('[data-mob="copy"]').addEventListener('click', e => copyLink(e.currentTarget));
+}
 
 // ------------------------------------------------------------------ barra superior
 const topBar = document.querySelector('.top');
@@ -209,7 +246,7 @@ function helpShow(which) {
   });
 }
 helpTabs.forEach(b => b.addEventListener('click', () => helpShow(b.dataset.tab)));
-if (typeof isMac !== 'undefined' && isMac) helpShow('mac');
+if (isMac) helpShow('mac');
 document.querySelectorAll('[data-help]').forEach(a => a.addEventListener('click', () => {
   helpShow(a.dataset.help);
   const d = document.getElementById('macDialog'); if (d && d.open) d.close();

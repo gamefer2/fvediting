@@ -276,3 +276,13 @@ section.tutorial,section.features,section.trust,section.pricing,section.req,sect
 .help-more{text-align:center;margin-top:24px;color:#40507a}
 .help-more a,.macdlg-win a{color:#1d4fd8}
 @media (max-width:860px){.help-panel{grid-template-columns:minmax(0,1fr)}}
+
+/* ------------------------------------------------------------------ otra plataforma y celular */
+.alt-dl{margin-top:14px;font-size:.95rem}
+.alt-dl a{color:inherit;opacity:.8;text-decoration:underline;text-underline-offset:3px}
+.alt-dl a:hover,.alt-dl a:focus-visible{opacity:1}
+.alt-dl [hidden]{display:none}
+.mob-opts{display:grid;gap:10px;margin-bottom:16px}
+.mob-opts .btn{width:100%;justify-content:center;font:inherit;font-weight:650;cursor:pointer}
+.mob-opts .btn:not(.primary){background:#f3f6fc;color:#0b1a3a;border:1px solid #dbe3f2}
+.mobdlg h2{font-size:1.3rem;line-height:1.25}
