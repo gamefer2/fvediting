@@ -8,7 +8,15 @@ const CONFIG = {
   compra_sencilla: 'https://checkout.dodopayments.com/buy/pdt_0Nts9TmxBeWRkSrnNYqBx?quantity=1',
   compra_pro: 'https://checkout.dodopayments.com/buy/pdt_0Nts9NXWxeeROIST8RWas?quantity=1',
   compra_siempre: 'https://checkout.dodopayments.com/buy/pdt_0Nts9TZDmhBE5NMv7mBFs?quantity=1',
+  // Formularios de Brevo para el correo con el enlace de descarga (uno por idioma).
+  // Pega la dirección del formulario, la que empieza por https://... y lleva "sibforms.com/serve/".
+  // Mientras estén vacíos, el botón abre el programa de correo del celular con el enlace ya escrito.
+  correo_form_es: '',
+  correo_form_en: '',
 };
+const SITE = 'https://fveditingstudio.com/';
+const PRECIO = {sencilla: 5, pro: 10, siempre: 150};   // para medir el valor de cada compra
+const FVM = window.FVM || {on: false, track() {}, custom() {}};
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ------------------------------------------------------------------ idioma
@@ -35,6 +43,7 @@ function setLang(next) {
     }
   });
   caption.words = WORDS[next] || WORDS.en;
+  document.querySelectorAll('input[data-ph]').forEach(i => { i.placeholder = PH[next] || PH.en; });
   try { localStorage.setItem('fves-site-lang', next); } catch (e) {}
 }
 const WORDS = {
@@ -45,6 +54,7 @@ const WORDS = {
   de: 'Heute erzähle ich, wie ich von null auf zehntausend Abonnenten kam',
 };
 const caption = {words: WORDS.en};
+const PH = {es: 'tu@correo.com', en: 'you@email.com', pt: 'voce@email.com', fr: 'vous@email.com', de: 'du@email.de'};
 document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
 
 // el tutorial carga solo cuando se va a ver
@@ -56,7 +66,13 @@ document.querySelectorAll('video.langvid[preload="none"]').forEach(el => {
 });
 
 // ------------------------------------------------------------------ enlaces
-document.querySelectorAll('[data-link]').forEach(a => { const url = CONFIG[a.dataset.link]; if (url) a.href = url; });
+document.querySelectorAll('[data-link]').forEach(a => {
+  let url = CONFIG[a.dataset.link];
+  if (!url) return;
+  // tras pagar, Dodo regresa a la página de gracias (allí se cuenta la compra)
+  if (a.dataset.link.startsWith('compra_')) url += '&redirect_url=' + encodeURIComponent(SITE + 'gracias.html?plan=' + a.dataset.link.slice(7));
+  a.href = url;
+});
 
 // ------------------------------------------------------------------ descarga segun el equipo
 const ua = navigator.userAgent || '';
@@ -88,7 +104,6 @@ if (macDlg && navigator.userAgentData && navigator.userAgentData.getHighEntropyV
   }).catch(() => {});
 }
 // celular: enviarse el enlace para descargar en la computadora
-const SITE = 'https://fveditingstudio.com/';
 const MAIL = {
   es: ['FVEditing Studio: descargar en mi computadora', 'Descarga FVEditing Studio en tu computadora (Windows o Mac): '],
   en: ['FVEditing Studio: download on my computer', 'Download FVEditing Studio on your computer (Windows or Mac): '],
@@ -102,10 +117,28 @@ async function copyLink(btn) {
   if (btn) { const old = btn.innerHTML; btn.textContent = '✓ ' + SITE.replace('https://', ''); setTimeout(() => { btn.innerHTML = old; }, 2200); }
 }
 if (mobDlg) {
-  const mail = mobDlg.querySelector('[data-mob="mail"]');
-  mobDlg.addEventListener('toggle', () => {
-    const m = MAIL[lang] || MAIL.en;
-    mail.href = 'mailto:?subject=' + encodeURIComponent(m[0]) + '&body=' + encodeURIComponent(m[1] + SITE);
+  // formulario: la persona deja su correo y le llega el enlace (y queda en la lista de Brevo)
+  const form = mobDlg.querySelector('.mob-mail');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const input = form.querySelector('input[type="email"]'), btn = form.querySelector('button[type="submit"]');
+    const email = input.value.trim();
+    const ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+    form.classList.toggle('bad', !ok);
+    if (!ok) { input.focus(); return; }
+    const endpoint = lang === 'es' ? CONFIG.correo_form_es : (CONFIG.correo_form_en || CONFIG.correo_form_es);
+    btn.disabled = true;
+    if (endpoint) {
+      const fd = new FormData();
+      fd.append('EMAIL', email); fd.append('email_address_check', ''); fd.append('locale', lang === 'es' ? 'es' : 'en');
+      try { await fetch(endpoint, {method: 'POST', mode: 'no-cors', body: fd}); } catch (err) {}
+      form.classList.add('sent');
+    } else {
+      const m = MAIL[lang] || MAIL.en;
+      location.href = 'mailto:' + email + '?subject=' + encodeURIComponent(m[0]) + '&body=' + encodeURIComponent(m[1] + SITE);
+    }
+    FVM.track('Lead', {content_name: 'enlace_pc'});
+    btn.disabled = false;
   });
   mobDlg.querySelector('[data-mob="share"]').addEventListener('click', async e => {
     const m = MAIL[lang] || MAIL.en;
@@ -114,6 +147,18 @@ if (mobDlg) {
   });
   mobDlg.querySelector('[data-mob="copy"]').addEventListener('click', e => copyLink(e.currentTarget));
 }
+
+// ------------------------------------------------------------------ medición de anuncios
+FVM.track('ViewContent', {content_name: 'inicio'});
+document.querySelectorAll('a[data-link^="descarga"]').forEach(a => a.addEventListener('click', () => {
+  const k = a.dataset.link;
+  if (k === 'descarga' && (isMobile || isMac)) return;   // ahí solo se abre una ventana, todavía no descarga
+  FVM.track('StartTrial', {content_name: k === 'descarga' ? 'descarga_windows' : k, value: 0, currency: 'USD'});
+}));
+document.querySelectorAll('a[data-link^="compra_"]').forEach(a => a.addEventListener('click', () => {
+  const plan = a.dataset.link.slice(7);
+  FVM.track('InitiateCheckout', {content_name: plan, value: PRECIO[plan] || 0, currency: 'USD'});
+}));
 
 // ------------------------------------------------------------------ barra superior
 const topBar = document.querySelector('.top');

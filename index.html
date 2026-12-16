@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#060f24">
 <link rel="icon" href="icono.png">
 <link rel="preload" href="unbounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3.6.5">
+<link rel="stylesheet" href="style.css?v=3.7.0">
 </head>
 <body>
 <header class="top" id="top">
@@ -298,13 +298,21 @@
   <h2 id="mobTitle"><span lang="es">FVEditing Studio es para computadora</span><span lang="en">FVEditing Studio is a computer app</span><span lang="pt">O FVEditing Studio é para computador</span><span lang="fr">FVEditing Studio est une app pour ordinateur</span><span lang="de">FVEditing Studio ist eine Computer-App</span></h2>
   <p><span lang="es">Funciona en Windows y Mac. Mándate el enlace y descárgala desde tu computadora: tus 7 días gratis empiezan cuando la abras.</span><span lang="en">It runs on Windows and Mac. Send yourself the link and download it on your computer: your 7 free days start when you open it.</span><span lang="pt">Funciona no Windows e no Mac. Envie o link para você e baixe no seu computador: seus 7 dias grátis começam quando abrir.</span><span lang="fr">Elle fonctionne sous Windows et Mac. Envoyez-vous le lien et téléchargez-la sur votre ordinateur : vos 7 jours gratuits commencent à l’ouverture.</span><span lang="de">Sie läuft unter Windows und Mac. Schick dir den Link und lade sie am Computer herunter: Deine 7 Gratistage beginnen beim ersten Öffnen.</span></p>
   <p class="mob-soon"><span lang="es">Muy pronto también en Android y iPhone.</span><span lang="en">Coming soon to Android and iPhone too.</span><span lang="pt">Em breve também no Android e no iPhone.</span><span lang="fr">Bientôt aussi sur Android et iPhone.</span><span lang="de">Bald auch für Android und iPhone.</span></p>
+  <form class="mob-mail" novalidate>
+    <label for="mobEmail"><span lang="es">Te mando el enlace a tu correo para que la descargues en tu computadora</span><span lang="en">Get the link by email and download it on your computer</span><span lang="pt">Receba o link por e-mail e baixe no computador</span><span lang="fr">Recevez le lien par e-mail et téléchargez-la sur votre ordinateur</span><span lang="de">Erhalte den Link per E-Mail und lade sie am Computer herunter</span></label>
+    <input id="mobEmail" type="email" name="email" autocomplete="email" inputmode="email" required data-ph placeholder="you@email.com">
+    <button type="submit" class="btn primary big"><span lang="es">Enviarme el enlace</span><span lang="en">Send me the link</span><span lang="pt">Enviar o link para mim</span><span lang="fr">M’envoyer le lien</span><span lang="de">Link an mich senden</span></button>
+    <p class="mob-bad"><span lang="es">Revisa el correo, parece incompleto.</span><span lang="en">Check the email address, it looks incomplete.</span><span lang="pt">Confira o e-mail, parece incompleto.</span><span lang="fr">Vérifiez l’adresse, elle semble incomplète.</span><span lang="de">Prüfe die Adresse, sie scheint unvollständig.</span></p>
+    <p class="mob-ok"><span lang="es">Listo. Revisa tu correo desde la computadora (mira también en spam).</span><span lang="en">Done. Check your email on your computer (look in spam too).</span><span lang="pt">Pronto. Confira seu e-mail no computador (veja também o spam).</span><span lang="fr">C’est fait. Consultez vos e-mails sur votre ordinateur (regardez aussi les spams).</span><span lang="de">Fertig. Schau am Computer in dein Postfach (auch im Spam-Ordner).</span></p>
+  </form>
+  <p class="mob-or"><span lang="es">o también</span><span lang="en">or</span><span lang="pt">ou</span><span lang="fr">ou</span><span lang="de">oder</span></p>
   <div class="mob-opts">
-    <button type="button" class="btn primary big" data-mob="share"><span lang="es">Enviarme el enlace</span><span lang="en">Send me the link</span><span lang="pt">Enviar o link para mim</span><span lang="fr">M’envoyer le lien</span><span lang="de">Link an mich senden</span></button>
-    <a class="btn big" data-mob="mail" href="#"><span lang="es">Enviar por correo</span><span lang="en">Send by email</span><span lang="pt">Enviar por e-mail</span><span lang="fr">Envoyer par e-mail</span><span lang="de">Per E-Mail senden</span></a>
+    <button type="button" class="btn big" data-mob="share"><span lang="es">Compartir el enlace</span><span lang="en">Share the link</span><span lang="pt">Compartilhar o link</span><span lang="fr">Partager le lien</span><span lang="de">Link teilen</span></button>
     <button type="button" class="btn big" data-mob="copy" data-done="✓"><span lang="es">Copiar enlace</span><span lang="en">Copy link</span><span lang="pt">Copiar link</span><span lang="fr">Copier le lien</span><span lang="de">Link kopieren</span></button>
   </div>
   <p class="macdlg-win"><span lang="es">¿Ya estás en tu computadora? Descarga para</span><span lang="en">Already on your computer? Download for</span><span lang="pt">Já está no computador? Baixe para</span><span lang="fr">Déjà sur votre ordinateur ? Télécharger pour</span><span lang="de">Schon am Computer? Herunterladen für</span> <a data-link="descarga_windows" href="#">Windows</a> · <a href="#" data-alt="mac">Mac</a></p>
 </dialog>
-<script src="site.js?v=3.6.5"></script>
+<script src="medicion.js?v=3.7.0"></script>
+<script src="site.js?v=3.7.0"></script>
 </body>
 </html>

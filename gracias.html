@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gracias · FVEditing Studio</title>
+<meta name="title-es" content="Gracias por tu compra · FVEditing Studio">
+<meta name="title-en" content="Thanks for your purchase · FVEditing Studio">
+<link rel="icon" href="icono.png">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="icono.png" alt="">FVEditing Studio</a>
+    <div class="lang" role="group" aria-label="Language"><button data-set-lang="en" aria-pressed="true">EN</button><button data-set-lang="es" aria-pressed="false">ES</button><button data-set-lang="pt" aria-pressed="false">PT</button><button data-set-lang="fr" aria-pressed="false">FR</button><button data-set-lang="de" aria-pressed="false">DE</button></div>
+  </div>
+</header>
+<main class="legal"><div class="wrap">
+<script>
+// Lee lo que Dodo agrega al regresar (estado y plan) y lo quita de la dirección antes de cargar el píxel,
+// para que ni el correo ni la clave de licencia salgan de esta página.
+(function () {
+  var q = new URLSearchParams(location.search);
+  window.FV_PAGO = {plan: q.get('plan') || '', estado: q.get('status') || '', id: q.get('payment_id') || ''};
+  if (location.search) history.replaceState(null, '', location.pathname);
+  document.documentElement.dataset.pago = window.FV_PAGO.estado === 'succeeded' || !window.FV_PAGO.estado ? 'ok' : 'fallo';
+})();
+</script>
+<article lang="es">
+<h1 class="si-ok">¡Gracias por tu compra!</h1>
+<div class="summary si-ok"><p>Tu clave de licencia llega a tu correo en unos minutos. Si no la ves, revisa también la carpeta de spam.</p></div>
+<h2 class="si-ok">Cómo activarla</h2>
+<ol class="si-ok"><li>Abre FVEditing Studio en tu computadora.</li><li>Pega la clave que te llegó por correo para activar tu plan.</li><li>Una clave sirve en 2 equipos.</li></ol>
+<h1 class="si-fallo">El pago no se completó</h1>
+<p class="si-fallo">No se hizo ningún cobro. Puedes <a href="./#precio">volver a los planes</a> e intentarlo de nuevo.</p>
+<p>¿Dudas? Escríbenos a <a href="mailto:support@fveditingstudio.com">support@fveditingstudio.com</a>.</p>
+<p><a class="btn primary" href="./">Volver al inicio</a></p>
+</article>
+<article lang="en">
+<h1 class="si-ok">Thanks for your purchase!</h1>
+<div class="summary si-ok"><p>Your license key will reach your email in a few minutes. If you don't see it, check your spam folder too.</p></div>
+<h2 class="si-ok">How to activate it</h2>
+<ol class="si-ok"><li>Open FVEditing Studio on your computer.</li><li>Paste the key from the email to activate your plan.</li><li>One key works on 2 computers.</li></ol>
+<h1 class="si-fallo">The payment was not completed</h1>
+<p class="si-fallo">You were not charged. You can <a href="./#precio">go back to the plans</a> and try again.</p>
+<p>Questions? Email us at <a href="mailto:support@fveditingstudio.com">support@fveditingstudio.com</a>.</p>
+<p><a class="btn primary" href="./">Back to home</a></p>
+</article>
+<style>html[data-pago="ok"] .si-fallo,html[data-pago="fallo"] .si-ok{display:none!important}</style>
+</div></main>
+<footer class="foot">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> FVEditing Studio</span>
+    <nav>
+      <a href="./"><span lang="es">Inicio</span><span lang="en">Home</span></a>
+      <a href="terminos.html"><span lang="es">Términos</span><span lang="en">Terms</span></a>
+      <a href="reembolsos.html"><span lang="es">Reembolsos</span><span lang="en">Refunds</span></a>
+      <a href="privacidad.html"><span lang="es">Privacidad</span><span lang="en">Privacy</span></a>
+      <a href="mailto:support@fveditingstudio.com">support@fveditingstudio.com</a>
+    </nav>
+  </div>
+</footer>
+<script src="legal.js"></script>
+<script src="medicion.js?v=3.7.0"></script>
+<script>
+// cuenta la compra una sola vez por pago
+(function () {
+  var p = window.FV_PAGO || {}, precio = {sencilla: 5, pro: 10, siempre: 150};
+  if (p.estado !== 'succeeded' || !window.FVM) return;
+  var k = 'fves-compra-' + (p.id || p.plan);
+  try { if (localStorage.getItem(k)) return; localStorage.setItem(k, '1'); } catch (e) {}
+  window.FVM.track('Purchase', {content_name: p.plan, value: precio[p.plan] || 0, currency: 'USD'});
+})();
+</script>
+</body>
+</html>
