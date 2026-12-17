@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FVEditing Studio · Edit your videos in a few clicks</title>
-<meta name="claude:search" content="Website for FVEditing Studio, a Windows app that edits YouTube videos automatically. Dark immersive hero, a scroll-driven demo where a podcast clip gets its silences cut, zooms, captions and a vertical crop, the built-in tutorial video, features, plans and FAQ.">
+<meta name="claude:search" content="Website for FVEditing Studio, a Windows app that edits YouTube videos automatically. Dark immersive hero, an interactive demo where a podcast clip gets its silences cut, zooms, captions and a vertical crop, the built-in tutorial video, features, plans and FAQ.">
 <meta name="title-es" content="FVEditing Studio · Edita tus videos en unos clics"><meta name="title-en" content="FVEditing Studio · Edit your videos in a few clicks"><meta name="title-pt" content="FVEditing Studio · Edite seus vídeos em poucos cliques"><meta name="title-fr" content="FVEditing Studio · Montez vos vidéos en quelques clics"><meta name="title-de" content="FVEditing Studio · Videos mit wenigen Klicks schneiden">
 <meta name="description" content="FVEditing Studio edits your videos automatically on your PC: cuts silences, zooms, captions, music, effects, vertical Shorts. Free 7-day trial.">
 <meta property="og:title" content="FVEditing Studio · Edit your videos in a few clicks">
@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#060f24">
 <link rel="icon" href="icono.png">
 <link rel="preload" href="unbounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3.7.1">
+<link rel="stylesheet" href="style.css?v=3.8.0">
 </head>
 <body>
 <header class="top" id="top">
@@ -68,7 +68,7 @@
     <div class="wrap story-in">
       <div class="story-copy">
         <p class="kicker"><span lang="es">Míralo en acción</span><span lang="en">See it in action</span><span lang="pt">Veja em ação</span><span lang="fr">Voyez-le en action</span><span lang="de">Sieh es in Aktion</span></p>
-        <h2 id="story-h"><span lang="es">Tu video se edita mientras bajas</span><span lang="en">Your video edits itself as you scroll</span><span lang="pt">Seu vídeo se edita enquanto você rola</span><span lang="fr">Votre vidéo se monte pendant que vous défilez</span><span lang="de">Dein Video schneidet sich beim Scrollen</span></h2>
+        <h2 id="story-h"><span lang="es">Mira cómo se edita tu video</span><span lang="en">Watch your video edit itself</span><span lang="pt">Veja seu vídeo se editar sozinho</span><span lang="fr">Regardez votre vidéo se monter toute seule</span><span lang="de">Sieh zu, wie sich dein Video selbst schneidet</span></h2>
         <ol class="steps">
       <li class="step" data-step="0"><span class="n">01</span><div><h3><span lang="es">Corta los silencios</span><span lang="en">Cuts the silences</span><span lang="pt">Corta os silêncios</span><span lang="fr">Coupe les silences</span><span lang="de">Schneidet die Pausen</span></h3><p><span lang="es">Encuentra las pausas y las quita. Un video real de 9:50 quedó en 7:54 sin tocar una línea de tiempo.</span><span lang="en">It finds the pauses and removes them. A real 9:50 video ended up at 7:54 without touching a timeline.</span><span lang="pt">Encontra as pausas e as remove. Um vídeo real de 9:50 ficou com 7:54 sem mexer numa linha do tempo.</span><span lang="fr">Il repère les pauses et les supprime. Une vraie vidéo de 9:50 est passée à 7:54 sans toucher à une timeline.</span><span lang="de">Findet die Pausen und entfernt sie. Ein echtes 9:50-Video wurde 7:54 lang, ohne Timeline.</span></p></div></li>
       <li class="step" data-step="1"><span class="n">02</span><div><h3><span lang="es">Zoom que sigue la charla</span><span lang="en">Zoom that follows the talk</span><span lang="pt">Zoom que acompanha a conversa</span><span lang="fr">Un zoom qui suit la discussion</span><span lang="de">Zoom, der dem Gespräch folgt</span></h3><p><span lang="es">Acerca la imagen cada cierto tiempo o alterna entre dos personas, como en los podcasts grandes.</span><span lang="en">It zooms in every few seconds or switches between two people, like the big podcasts do.</span><span lang="pt">Aproxima a imagem de tempos em tempos ou alterna entre duas pessoas, como nos grandes podcasts.</span><span lang="fr">Il zoome régulièrement ou alterne entre deux personnes, comme les grands podcasts.</span><span lang="de">Zoomt regelmäßig heran oder wechselt zwischen zwei Personen, wie die großen Podcasts.</span></p></div></li>
@@ -77,15 +77,16 @@
       <li class="step" data-step="4"><span class="n">05</span><div><h3><span lang="es">Revisa y exporta</span><span lang="en">Review and export</span><span lang="pt">Revise e exporte</span><span lang="fr">Vérifiez et exportez</span><span lang="de">Prüfen und exportieren</span></h3><p><span lang="es">Mira una muestra de unos segundos, pulsa Exportar y tu video sale listo para subir.</span><span lang="en">Watch a few-second sample, click Export and your video comes out ready to upload.</span><span lang="pt">Veja uma amostra de alguns segundos, clique em Exportar e seu vídeo sai pronto para subir.</span><span lang="fr">Regardez un extrait de quelques secondes, cliquez sur Exporter et votre vidéo est prête à publier.</span><span lang="de">Sieh dir eine kurze Vorschau an, klicke auf Exportieren und dein Video ist bereit zum Hochladen.</span></p></div></li>
         </ol>
       </div>
-      <div class="stage" aria-hidden="true">
-        <div class="frame">
+      <div class="stage">
+        <div class="fbox"><div class="frame" tabindex="0" role="button" aria-label="Demo">
           <video class="clip" src="media/story.mp4" poster="media/story.jpg" muted loop playsinline autoplay preload="auto"></video>
           <div class="zoombox"><b>A · 125 %</b></div>
           <div class="cap"><span></span></div>
           <div class="badge">REC <i></i></div>
+          <div class="cut-hint"><svg viewBox="0 0 24 24"><path d="M6 3l12 9-5.5 1.2L15.8 20l-2.6 1.2-3.2-6.6L6 18z"/></svg><span class="h-fine"><span lang="es">Pasa el ratón por encima para cortar los silencios</span><span lang="en">Hover to cut the silences</span><span lang="pt">Passe o mouse por cima para cortar os silêncios</span><span lang="fr">Survolez pour couper les silences</span><span lang="de">Mit der Maus darüber, um die Pausen zu schneiden</span></span><span class="h-touch"><span lang="es">Toca el video para cortar los silencios</span><span lang="en">Tap the video to cut the silences</span><span lang="pt">Toque no vídeo para cortar os silêncios</span><span lang="fr">Touchez la vidéo pour couper les silences</span><span lang="de">Tippe auf das Video, um die Pausen zu schneiden</span></span></div>
           <div class="done"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></svg><b><span lang="es">Video listo</span><span lang="en">Video ready</span><span lang="pt">Vídeo pronto</span><span lang="fr">Vidéo prête</span><span lang="de">Video fertig</span></b><span>1080p · 30 FPS · MP4</span></div>
-        </div>
-        <div class="timeline"><div class="tl-track"></div><div class="tl-head"></div></div>
+        </div></div>
+        <div class="timeline"><div class="tl-track"></div><div class="tl-head"></div><b class="cutpop">-1:56</b></div>
         <div class="readout"><span class="t-before">9:50</span><svg viewBox="0 0 24 24"><path d="M5 12h13m-5-6 6 6-6 6"/></svg><span class="t-after">9:50</span><em class="rail"><i data-k="cuts"></i><i data-k="zoom"></i><i data-k="subs"></i><i data-k="vertical"></i><i data-k="export"></i></em></div>
       </div>
     </div>
@@ -312,7 +313,7 @@
   </div>
   <p class="macdlg-win"><span lang="es">¿Ya estás en tu computadora? Descarga para</span><span lang="en">Already on your computer? Download for</span><span lang="pt">Já está no computador? Baixe para</span><span lang="fr">Déjà sur votre ordinateur ? Télécharger pour</span><span lang="de">Schon am Computer? Herunterladen für</span> <a data-link="descarga_windows" href="#">Windows</a> · <a href="#" data-alt="mac">Mac</a></p>
 </dialog>
-<script src="medicion.js?v=3.7.1"></script>
-<script src="site.js?v=3.7.1"></script>
+<script src="medicion.js?v=3.8.0"></script>
+<script src="site.js?v=3.8.0"></script>
 </body>
 </html>

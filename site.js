@@ -169,7 +169,7 @@ document.querySelectorAll('a[data-link^="compra_"]').forEach(a => a.addEventList
 const topBar = document.querySelector('.top');
 const onScrollTop = () => topBar.classList.toggle('solid', scrollY > innerHeight * 0.75 && !inStory());
 const storyEl = document.querySelector('.story');
-function inStory() { const r = storyEl.getBoundingClientRect(); return r.top <= 0 && r.bottom >= innerHeight; }
+function inStory() { return false; }   // la demo ya no se fija a la pantalla
 
 // ------------------------------------------------------------------ héroe: rejilla en perspectiva
 const cv = document.querySelector('.hero-grid'), hero = document.querySelector('.hero');
@@ -233,21 +233,53 @@ plan.forEach((w, i) => {
   track.append(el);
 });
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
-let lastStep = -1;
-function story() {
-  const r = storyEl.getBoundingClientRect(), total = r.height - innerHeight;
-  const p = Math.min(1, Math.max(0, -r.top / total));
-  const n = steps.length, s = Math.min(n - 1, Math.floor(p * n)), sub = p * n - s;
+track.querySelectorAll('.seg i').forEach((b, i) => b.style.setProperty('--d', (i * 0.137) % 1.1));
+// la demo avanza sola mientras se ve; cada paso se puede elegir; los silencios se cortan al pasar por encima del video
+const STEP_MS = 4800, stageEl = document.querySelector('.stage');
+let cur = 0, t0 = performance.now(), visible = false, holdUntil = 0, lastStep = -1, lastNow = performance.now();
+steps.forEach((el, i) => {
+  el.tabIndex = 0; el.setAttribute('role', 'button');
+  const bar = document.createElement('i'); bar.className = 'prog'; el.append(bar);
+  const go = () => { cur = i; t0 = performance.now(); holdUntil = t0 + 9000; render(0); };
+  el.addEventListener('click', go);
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+});
+// corte de silencios: contador animado de 9:50 a 7:54
+let cutOn = false, shown = 590, tween = 0;
+function setCut(on) {
+  if (on === cutOn) return;
+  cutOn = on; frame.classList.toggle('cutting', on);
+  tl.classList.remove('cut'); void tl.offsetWidth;          // reinicia la animación del recorte
+  tl.classList.toggle('cut', on);
+  const from = shown, to = on ? 474 : 590, start = performance.now(), id = ++tween;
+  const anim = now => {
+    if (id !== tween) return;
+    const k = Math.min(1, (now - start) / 1100), e = 1 - Math.pow(1 - k, 3);
+    shown = from + (to - from) * e; tAfter.textContent = fmt(shown);
+    if (k < 1) requestAnimationFrame(anim);
+  };
+  requestAnimationFrame(anim);
+}
+let lastType = 'mouse';
+frame.addEventListener('pointerdown', e => { lastType = e.pointerType; });
+frame.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') setCut(true); });
+frame.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') setCut(false); });
+frame.addEventListener('pointermove', e => {
+  const r = frame.getBoundingClientRect();
+  frame.style.setProperty('--mx', `${e.clientX - r.left}px`); frame.style.setProperty('--my', `${e.clientY - r.top}px`);
+});
+frame.addEventListener('click', () => { if (lastType !== 'mouse') setCut(!cutOn); });     // en el celular se toca
+frame.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setCut(!cutOn); } });
+
+function render(sub) {
+  const s = cur, n = steps.length;
   if (s !== lastStep) {
     steps.forEach((el, i) => el.classList.toggle('on', i === s));
     railDots.forEach((el, i) => el.classList.toggle('on', i <= s));
     lastStep = s;
   }
-  const cut = s > 0 || sub > .3;
-  tl.classList.toggle('cut', cut);
-  const k = s > 0 ? 1 : Math.min(1, Math.max(0, (sub - .3) / .5));
-  tAfter.textContent = fmt(590 - 116 * (1 - Math.pow(1 - k, 3)));
-  head.style.setProperty('--p', `${p * 99}%`);
+  steps[s].style.setProperty('--sp', sub.toFixed(3));
+  head.style.setProperty('--p', `${((s + sub) / n) * 99}%`);
   // zoom alternado entre las dos personas: se marca la zona y luego la cámara entra
   const zooming = s === 1, A = sub < .5, inZoom = zooming && (sub % .5) > .22;
   frame.classList.toggle('boxed', zooming && !inZoom);
@@ -270,12 +302,30 @@ function story() {
   frame.classList.toggle('tall', s >= 3);
   frame.style.setProperty('--fx', sub < .5 || s === 4 ? '30%' : '70%');
   frame.classList.toggle('finished', s === 4 && sub > .35);
-  onScrollTop();
 }
-addEventListener('scroll', () => requestAnimationFrame(story), {passive: true});
-addEventListener('resize', story);
+function tick(now) {
+  if (visible && !document.hidden) {
+    let sub = (now - t0) / STEP_MS;
+    if (sub >= 1) {
+      if (reduce || now < holdUntil) sub = 1;                 // tras elegir un paso, se queda un rato en él
+      else { cur = (cur + 1) % steps.length; t0 = now; sub = 0; }
+    }
+    render(Math.min(1, sub));
+  } else { t0 += now - lastNow; holdUntil += now - lastNow; }       // en pausa mientras no se ve
+  lastNow = now;
+  requestAnimationFrame(tick);
+}
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(es => es.forEach(e => {
+    visible = e.isIntersecting;
+    if (visible) { stageEl.classList.add('in'); clip.play().catch(() => {}); }
+    else clip.pause();
+  }), {threshold: .3}).observe(stageEl);
+} else { visible = true; stageEl.classList.add('in'); }
+addEventListener('scroll', () => requestAnimationFrame(onScrollTop), {passive: true});
 setLang(lang);
-story();
+render(0);
+requestAnimationFrame(tick);
 
 // ------------------------------------------------------------------ aparición suave
 if (!reduce && 'IntersectionObserver' in window) {
