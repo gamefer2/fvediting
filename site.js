@@ -1,8 +1,10 @@
 'use strict';
 // ------------------------------------------------------------------ CONFIGURACIÓN
 const CONFIG = {
-  descarga: 'https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-Setup.exe',
-  descarga_windows: 'https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-Setup.exe',
+  // Windows se descarga desde la Microsoft Store: allí Microsoft firma la app y no sale el aviso de SmartScreen.
+  descarga: 'https://apps.microsoft.com/detail/9PJQSJ71M9B9?mode=direct',
+  descarga_windows: 'https://apps.microsoft.com/detail/9PJQSJ71M9B9?mode=direct',
+  descarga_exe: 'https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-Setup.exe',
   descarga_mac_arm: 'https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-mac-arm64.dmg',
   descarga_mac_intel: 'https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-mac-x86_64.dmg',
   compra_sencilla: 'https://checkout.dodopayments.com/buy/pdt_0Nts9TmxBeWRkSrnNYqBx?quantity=1',
@@ -72,6 +74,7 @@ document.querySelectorAll('[data-link]').forEach(a => {
   // tras pagar, Dodo regresa a la página de gracias (allí se cuenta la compra)
   if (a.dataset.link.startsWith('compra_')) url += '&redirect_url=' + encodeURIComponent(SITE + 'gracias.html?plan=' + a.dataset.link.slice(7));
   a.href = url;
+  if (url.startsWith('https://apps.microsoft.com/')) { a.target = '_blank'; a.rel = 'noopener'; }
 });
 
 // ------------------------------------------------------------------ descarga segun el equipo
@@ -90,6 +93,8 @@ document.querySelectorAll('.alt-dl').forEach(p => {
   if (isMobile) { p.hidden = true; return; }
   p.querySelector('[data-alt="mac"]').hidden = isMac;
   p.querySelector('[data-alt="win"]').hidden = !isMac;
+  const exe = p.querySelector('[data-alt="exe"]');
+  if (exe) exe.hidden = isMac;
 });
 document.querySelectorAll('[data-alt="mac"]').forEach(a => a.addEventListener('click', e => {
   e.preventDefault();

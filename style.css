@@ -195,6 +195,7 @@ section.tutorial,section.features,section.trust,section.pricing,section.req,sect
 .final{text-align:center;background:radial-gradient(800px 400px at 50% 100%,#123170 0%,rgba(18,49,112,0) 70%),var(--night);color:#fff}
 .final p{color:#b9c8e6;margin:16px auto 30px;max-width:30em;font-size:18px}
 .final .btn{margin:0 auto}
+.final .alt-dl{justify-content:center}
 .foot{background:var(--night);color:#8ea2c8;border-top:1px solid rgba(160,190,255,.12);padding:28px 0;font-size:14px}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
 .foot nav{display:flex;flex-wrap:wrap;gap:20px}
@@ -282,6 +283,7 @@ section.tutorial,section.features,section.trust,section.pricing,section.req,sect
 .alt-dl a{color:inherit;opacity:.8;text-decoration:underline;text-underline-offset:3px}
 .alt-dl a:hover,.alt-dl a:focus-visible{opacity:1}
 .alt-dl [hidden]{display:none}
+.alt-dl{display:flex;flex-wrap:wrap;gap:6px 18px}
 .mob-opts{display:grid;gap:10px;margin-bottom:16px}
 .mob-opts .btn{width:100%;justify-content:center;font:inherit;font-weight:650;cursor:pointer}
 .mob-opts .btn:not(.primary){background:#f3f6fc;color:#0b1a3a;border:1px solid #dbe3f2}
