@@ -12,8 +12,8 @@ const GOOGLE_ADS_ID = 'AW-18641244093';
 const GOOGLE_LABELS = {StartTrial: 'fBZwCMi75M4dEL2f67hF', InitiateCheckout: '', Purchase: 'dPszCMu75M4dEL2f67hF'};
 
 // X (Twitter): el ID del píxel (en X Ads > Herramientas > Administrador de eventos) y el ID de cada evento (tw-XXXX-YYYY).
-const X_PIXEL_ID = '';
-const X_EVENTS = {StartTrial: '', InitiateCheckout: '', Purchase: ''};
+const X_PIXEL_ID = 'rnvjn';
+const X_EVENTS = {StartTrial: 'tw-rnvjn-rnvjq', InitiateCheckout: '', Purchase: 'tw-rnvjn-rnvjt'};
 
 window.FVM = (() => {
   const meta = /^\d{6,20}$/.test(META_PIXEL_ID);
