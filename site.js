@@ -32,6 +32,7 @@ function setLang(next) {
   document.documentElement.dataset.lang = next;
   document.documentElement.lang = next;
   document.querySelectorAll('[data-set-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.setLang === next)));
+  const pickEl = document.getElementById('langPick'); if (pickEl) pickEl.value = next;
   const t = document.querySelector(`meta[name="title-${next}"]`);
   if (t) document.title = t.content;
   // videos: solo hay español e inglés
@@ -59,6 +60,7 @@ const WORDS = {
 const caption = {words: WORDS.en};
 const PH = {es: 'tu@correo.com', en: 'you@email.com', pt: 'voce@email.com', fr: 'vous@email.com', de: 'du@email.de'};
 document.querySelectorAll('[data-set-lang]').forEach(b => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+document.getElementById('langPick')?.addEventListener('change', e => setLang(e.target.value));
 
 // el tutorial carga solo cuando se va a ver
 document.querySelectorAll('video.langvid[preload="none"]').forEach(el => {
