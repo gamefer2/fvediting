@@ -47,6 +47,7 @@ function setLang(next) {
   caption.words = WORDS[next] || WORDS.en;
   document.querySelectorAll('input[data-ph]').forEach(i => { i.placeholder = PH[next] || PH.en; });
   try { localStorage.setItem('fves-site-lang', next); } catch (e) {}
+  document.dispatchEvent(new Event('fv-lang'));
 }
 const WORDS = {
   es: 'Hoy les cuento cómo pasé de cero a diez mil suscriptores',
@@ -326,6 +327,51 @@ addEventListener('scroll', () => requestAnimationFrame(onScrollTop), {passive: t
 setLang(lang);
 render(0);
 requestAnimationFrame(tick);
+
+// ------------------------------------------------------------------ anuncio de 30 s: vertical en el celular, horizontal en computadora
+(() => {
+  const box = document.querySelector('.ad-player');
+  if (!box) return;
+  const v = box.querySelector('video');
+  const bPlay = box.querySelector('[data-ad="play"]'), bSound = box.querySelector('[data-ad="sound"]');
+  const narrow = matchMedia('(max-width: 760px)');
+  const WORD = {es: ['Reproducir', 'Pausar'], en: ['Play', 'Pause'], pt: ['Reproduzir', 'Pausar'], fr: ['Lire', 'Pause'], de: ['Abspielen', 'Pause']};
+  let near = false, inView = false, held = reduce;   // held: lo pausó la persona, o pidió menos movimiento
+  function pick() {                                   // elige el archivo según el ancho de la pantalla
+    if (!near) return;
+    const k = narrow.matches ? 'v' : 'h';
+    box.dataset.shape = k;
+    v.poster = k === 'v' ? v.dataset.posterV : v.dataset.posterH;
+    if (v.dataset.now !== k) { v.dataset.now = k; v.src = v.dataset[k]; run(); }
+  }
+  function run() { if (inView && !held && v.dataset.now) v.play().catch(() => {}); else v.pause(); }
+  function paint() {
+    box.classList.toggle('playing', !v.paused);
+    box.classList.toggle('sound', !v.muted);
+    bPlay.setAttribute('aria-label', (WORD[lang] || WORD.en)[v.paused ? 0 : 1]);
+    bSound.setAttribute('aria-pressed', String(!v.muted));
+  }
+  function toggle() {
+    held = !v.paused;
+    near = true; pick();
+    if (held) v.pause(); else v.play().catch(() => {});
+  }
+  v.addEventListener('click', toggle);
+  bPlay.addEventListener('click', toggle);
+  bSound.addEventListener('click', () => {
+    v.muted = !v.muted;
+    if (!v.muted && v.paused) { held = false; near = true; pick(); v.play().catch(() => {}); }
+    paint();
+  });
+  ['play', 'pause', 'volumechange'].forEach(n => v.addEventListener(n, paint));
+  narrow.addEventListener('change', pick);
+  document.addEventListener('fv-lang', () => { if (!box.offsetParent) v.pause(); paint(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { near = true; pick(); o.disconnect(); } }, {rootMargin: '600px'}).observe(box);
+    new IntersectionObserver(es => { inView = es[0].intersectionRatio >= .5; run(); }, {threshold: [0, .5]}).observe(box);
+  } else { near = true; inView = true; pick(); }
+  paint();
+})();
 
 // ------------------------------------------------------------------ aparición suave
 if (!reduce && 'IntersectionObserver' in window) {

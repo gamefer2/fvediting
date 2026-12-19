@@ -359,3 +359,31 @@ section.team{padding:100px 0}
 .consent a{color:#1d4fd8}
 .consent-btns{display:flex;gap:8px}
 .consent .btn{cursor:pointer;font:inherit;font-weight:650}
+
+/* anuncio de 30 s: horizontal en computadora, vertical en el celular (solo existe en español) */
+.ad{background:var(--night);color:#fff;padding:26px 0 96px;text-align:center}
+html:not([data-lang="es"]) .ad{display:none}
+.ad h2{font:700 clamp(28px,3.4vw,44px)/1.08 var(--display);letter-spacing:-.03em;margin-bottom:34px}
+.ad-player{position:relative;width:min(100%,max(480px,calc((100vh - 240px)*16/9)));aspect-ratio:16/9;margin:0 auto;border-radius:20px;overflow:hidden;background:#edf1fb;
+  box-shadow:0 50px 120px -40px rgba(0,0,0,.9),0 0 0 1px rgba(160,190,255,.2),0 0 90px -20px rgba(52,120,255,.4)}
+.ad-player video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.ad-ctrl{position:absolute;right:14px;bottom:14px;display:flex;gap:8px}
+.ad-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:999px;background:rgba(6,15,36,.82);color:#fff;
+  font:600 13.5px var(--body);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .2s}
+.ad-btn:hover{background:var(--night2)}
+.ad-btn:focus-visible{outline:2px solid var(--signal);outline-offset:2px;border-radius:999px}
+.ad-btn svg{width:17px;height:17px;fill:currentColor;flex:none}
+.ad-btn svg .ln{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.ad-btn[data-ad="play"]{width:40px;padding:0}
+.ad-btn .i-pause,.ad-btn .i-on,.ad-btn .t-on,.ad-player.playing .i-play,.ad-player.sound .i-off,.ad-player.sound .t-off{display:none}
+.ad-player.playing .i-pause,.ad-player.sound .i-on{display:block}
+.ad-player.sound .t-on{display:inline}
+.feat-grid .new{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(47,111,228,.1);color:var(--signal);font:600 11.5px/1.5 var(--body);letter-spacing:0;vertical-align:3px}
+@media (max-width:760px){
+  .ad{padding:8px 0 72px}
+  .ad h2{margin-bottom:26px}
+  .ad-player{width:min(100%,max(280px,calc((100vh - 230px)*9/16)));aspect-ratio:9/16}
+  .ad-ctrl{right:12px;bottom:12px}
+  .ad-btn[data-ad="sound"]{width:40px;padding:0}
+  .ad-btn .t-on,.ad-btn .t-off{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
