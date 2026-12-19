@@ -337,12 +337,14 @@ requestAnimationFrame(tick);
   const narrow = matchMedia('(max-width: 760px)');
   const WORD = {es: ['Reproducir', 'Pausar'], en: ['Play', 'Pause'], pt: ['Reproduzir', 'Pausar'], fr: ['Lire', 'Pause'], de: ['Abspielen', 'Pause']};
   let near = false, inView = false, held = reduce;   // held: lo pausó la persona, o pidió menos movimiento
-  function pick() {                                   // elige el archivo según el ancho de la pantalla
+  const AD_LANGS = ['es', 'en', 'pt', 'fr', 'de'];
+  function pick() {                                   // elige el archivo según el ancho de la pantalla y el idioma
     if (!near) return;
     const k = narrow.matches ? 'v' : 'h';
+    const l = AD_LANGS.includes(lang) ? lang : 'en', tail = l === 'es' ? '' : '_' + l;   // español: anuncio_h.mp4; los demás: anuncio_h_en.mp4…
     box.dataset.shape = k;
-    v.poster = k === 'v' ? v.dataset.posterV : v.dataset.posterH;
-    if (v.dataset.now !== k) { v.dataset.now = k; v.src = v.dataset[k]; run(); }
+    v.poster = `media/anuncio_${k}${tail}.jpg`;
+    if (v.dataset.now !== k + l) { v.dataset.now = k + l; v.src = `media/anuncio_${k}${tail}.mp4`; run(); }
   }
   function run() { if (inView && !held && v.dataset.now) v.play().catch(() => {}); else v.pause(); }
   function paint() {
@@ -365,7 +367,7 @@ requestAnimationFrame(tick);
   });
   ['play', 'pause', 'volumechange'].forEach(n => v.addEventListener(n, paint));
   narrow.addEventListener('change', pick);
-  document.addEventListener('fv-lang', () => { if (!box.offsetParent) v.pause(); paint(); });
+  document.addEventListener('fv-lang', () => { pick(); paint(); });   // al cambiar de idioma, el anuncio pasa a ese idioma
   if ('IntersectionObserver' in window) {
     new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { near = true; pick(); o.disconnect(); } }, {rootMargin: '600px'}).observe(box);
     new IntersectionObserver(es => { inView = es[0].intersectionRatio >= .5; run(); }, {threshold: [0, .5]}).observe(box);
