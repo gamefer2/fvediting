@@ -331,9 +331,8 @@ render(0);
 requestAnimationFrame(tick);
 
 // ------------------------------------------------------------------ anuncio de 30 s: vertical en el celular, horizontal en computadora
-(() => {
-  const box = document.querySelector('.ad-player');
-  if (!box) return;
+document.querySelectorAll('.ad-player').forEach(box => {
+  const base = box.dataset.base || 'anuncio';
   const v = box.querySelector('video');
   const bPlay = box.querySelector('[data-ad="play"]'), bSound = box.querySelector('[data-ad="sound"]');
   const narrow = matchMedia('(max-width: 760px)');
@@ -345,8 +344,8 @@ requestAnimationFrame(tick);
     const k = narrow.matches ? 'v' : 'h';
     const l = AD_LANGS.includes(lang) ? lang : 'en', tail = l === 'es' ? '' : '_' + l;   // español: anuncio_h.mp4; los demás: anuncio_h_en.mp4…
     box.dataset.shape = k;
-    v.poster = `media/anuncio_${k}${tail}.jpg`;
-    if (v.dataset.now !== k + l) { v.dataset.now = k + l; v.src = `media/anuncio_${k}${tail}.mp4`; run(); }
+    v.poster = `media/${base}_${k}${tail}.jpg`;
+    if (v.dataset.now !== k + l) { v.dataset.now = k + l; v.src = `media/${base}_${k}${tail}.mp4`; run(); }
   }
   function run() { if (inView && !held && v.dataset.now) v.play().catch(() => {}); else v.pause(); }
   function paint() {
@@ -375,7 +374,7 @@ requestAnimationFrame(tick);
     new IntersectionObserver(es => { inView = es[0].intersectionRatio >= .5; run(); }, {threshold: [0, .5]}).observe(box);
   } else { near = true; inView = true; pick(); }
   paint();
-})();
+});
 
 // ------------------------------------------------------------------ aparición suave
 if (!reduce && 'IntersectionObserver' in window) {
@@ -416,8 +415,9 @@ document.querySelectorAll('button.copy').forEach(b => b.addEventListener('click'
   const v = document.querySelector('.fevivid'); if (!v) return;
   const box = v.closest('.fevi-player'), snd = box.querySelector('.fevi-snd');
   const mq = matchMedia('(max-width: 640px)');
-  const pick = () => { const k = mq.matches ? 'v' : 'h'; if (v.dataset.now === k) return; v.dataset.now = k; v.poster = `media/fevi_${k}.jpg`; v.src = `media/fevi_${k}.mp4`; v.play().catch(() => {}); };
+  const pick = () => { const k = mq.matches ? 'v' : 'h', l = ['es', 'en', 'pt', 'fr', 'de'].includes(lang) ? lang : 'en', tail = l === 'es' ? '' : '_' + l; if (v.dataset.now === k + l) return; v.dataset.now = k + l; v.poster = `media/fevi_${k}${tail}.jpg`; v.src = `media/fevi_${k}${tail}.mp4`; v.play().catch(() => {}); };
   pick(); mq.addEventListener ? mq.addEventListener('change', pick) : mq.addListener(pick);
+  document.addEventListener('fv-lang', pick);
   snd.addEventListener('click', () => { v.muted = !v.muted; box.classList.toggle('sound', !v.muted); if (v.paused) v.play().catch(() => {}); });
   if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), {threshold: 0.25}).observe(v);
 })();

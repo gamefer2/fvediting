@@ -428,3 +428,7 @@ section.team{padding:100px 0}
 @media (max-width:640px){.fevi-sec{padding:64px 0}.fevi-head{flex-direction:column;align-items:flex-start;gap:16px}.fevi-hero-img{width:120px}
   .fevi-player{max-width:420px;margin:0 auto}.fevi-player video{aspect-ratio:9/16}.fevi-side{width:72px}.fevi-price{top:14px}.fevi-faq{top:-10px}}
 @media (prefers-reduced-motion:reduce){.fevi-hero-img,.fevi-peek img,.fevi-side,.fevi-final{animation:none}}
+
+/* anuncio «un clic» (15 s): va justo antes del de 30 s */
+.ad.ad-clic{padding-bottom:24px}
+.ad.ad-clic + .ad{padding-top:56px}
