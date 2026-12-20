@@ -432,3 +432,8 @@ section.team{padding:100px 0}
 /* anuncio «un clic» (15 s): va justo antes del de 30 s */
 .ad.ad-clic{padding-bottom:24px}
 .ad.ad-clic + .ad{padding-top:56px}
+
+/* badges del hero: funciones estrella; f1 arriba a la izquierda para no quedar tapado por Fevi */
+.f1{left:-34px;top:64px;bottom:auto}
+.f1 b{color:#7fb0ff}
+.float span{max-width:190px}
