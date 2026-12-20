@@ -1,8 +1,8 @@
 {
- "version": "3.6.1",
+ "version": "3.7.0",
  "url": "https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-Setup.exe",
  "instalador": "https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-Setup.exe",
- "notas_es": "Subtítulos a mano (eliges el segundo y el texto), menú de Proyectos con nuevo y abrir, avance exacto por fotogramas, video encima siempre dentro del cuadro, mejor vista previa al exportar, la app abre maximizada y ayuda si cambiaste de equipo.",
- "notas_en": "Manual captions (pick the second and the text), Projects menu with new and open, exact frame stepping, overlay video always inside the frame, better preview while exporting, the app opens maximized and help if you changed computers.",
+ "notas_es": "Ventana propia sin navegador, 5 idiomas (español, inglés, alemán, portugués y francés), proyecto por partes en un solo video, «Mi estilo» que aprende cómo editas, formato XML para Premiere y DaVinci, editar todo con un clic y sin límites al agregar videos.",
+ "notas_en": "Its own window without a browser, 5 languages (Spanish, English, German, Portuguese and French), multi-part projects in one video, \"My style\" that learns how you edit, XML format for Premiere and DaVinci, one-click editing and no limits when adding videos.",
  "mac": "https://fveditingstudio.com/"
 }
