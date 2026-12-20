@@ -410,3 +410,14 @@ document.querySelectorAll('button.copy').forEach(b => b.addEventListener('click'
   }
   b.textContent = '✓'; setTimeout(() => { b.innerHTML = label; }, 1600);
 }));
+
+// ------------------------------------------------------------------ video de Fevi: vertical en el celular, horizontal en computadora
+(() => {
+  const v = document.querySelector('.fevivid'); if (!v) return;
+  const box = v.closest('.fevi-player'), snd = box.querySelector('.fevi-snd');
+  const mq = matchMedia('(max-width: 640px)');
+  const pick = () => { const k = mq.matches ? 'v' : 'h'; if (v.dataset.now === k) return; v.dataset.now = k; v.poster = `media/fevi_${k}.jpg`; v.src = `media/fevi_${k}.mp4`; v.play().catch(() => {}); };
+  pick(); mq.addEventListener ? mq.addEventListener('change', pick) : mq.addListener(pick);
+  snd.addEventListener('click', () => { v.muted = !v.muted; box.classList.toggle('sound', !v.muted); if (v.paused) v.play().catch(() => {}); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), {threshold: 0.25}).observe(v);
+})();
