@@ -1,0 +1,56 @@
+MUSICA DE LA APP / APP MUSIC
+
+Todas las canciones estan dedicadas al dominio publico por sus autores con CC0 1.0 Universal
+(https://creativecommons.org/publicdomain/zero/1.0/). Se pueden usar en videos comerciales, sin pagar y sin
+dar credito. All songs are CC0 1.0: commercial use allowed, no attribution required.
+
+Aqui van recortadas y con el volumen igualado. / Trimmed and level-matched here.
+
+inspira.m4a  <-  "Inspiration" - FreePD (FreePD.com, CC0 1.0)
+titulares.m4a  <-  "Stereotype News" - Rafael Krux (FreePD.com, CC0 1.0)
+tecnologia.m4a  <-  "Sciencenet Theme" - Kevin MacLeod (FreePD.com, CC0 1.0)
+ideas.m4a  <-  "From Page To Practice" - Bryan Teoh (FreePD.com, CC0 1.0)
+despegue.m4a  <-  "Inventing Flight" - Bryan Teoh (FreePD.com, CC0 1.0)
+marca.m4a  <-  "Motions" - Rafael Krux (Orchestralis) (FreePD.com, CC0 1.0)
+crecer.m4a  <-  "Romantic Inspiration" - FreePD (FreePD.com, CC0 1.0)
+viaje.m4a  <-  "Journey Of Hope" - Alexander Nakarada (FreePD.com, CC0 1.0)
+claridad.m4a  <-  "Parhelion" - Alexander Nakarada (FreePD.com, CC0 1.0)
+avance.m4a  <-  "Favorite" - Alexander Nakarada (FreePD.com, CC0 1.0)
+noche.m4a  <-  "Goodnightmare" - Kevin MacLeod (FreePD.com, CC0 1.0)
+neon.m4a  <-  "Soundtrack From The Starcourt Mall" - Bryan Teoh (FreePD.com, CC0 1.0)
+motor.m4a  <-  "Driving Concern" - Kevin MacLeod (FreePD.com, CC0 1.0)
+pista.m4a  <-  "Can T Stop My Feet" - Loyalty Freak Music (freemusicarchive.org, CC0 1.0)
+patines.m4a  <-  "Roller Fever" - Loyalty Freak Music (freemusicarchive.org, CC0 1.0)
+minimal.m4a  <-  "One Cool Minute" - Loyalty Freak Music (freemusicarchive.org, CC0 1.0)
+chispas.m4a  <-  "Fireworks" - Alexander Nakarada (FreePD.com, CC0 1.0)
+ochenta.m4a  <-  "Back In The 80S" - HoliznaCC0 (freemusicarchive.org, CC0 1.0)
+impacto.m4a  <-  "Uberpunch" - Alexander Nakarada (FreePD.com, CC0 1.0)
+calle.m4a  <-  "Walking Shoes" - Loyalty Freak Music (freemusicarchive.org, CC0 1.0)
+verano.m4a  <-  "Summer Pride" - Loyalty Freak Music (freemusicarchive.org, CC0 1.0)
+monarca.m4a  <-  "Monarch Of The Street" - Loyalty Freak Music (freemusicarchive.org, CC0 1.0)
+salto.m4a  <-  "Hippety Hop" - Alexander Nakarada (FreePD.com, CC0 1.0)
+luz.m4a  <-  "Finally See The Light" - Bryan Teoh (FreePD.com, CC0 1.0)
+grave.m4a  <-  "Beat Thee" - Alexander Nakarada (FreePD.com, CC0 1.0)
+vinilo.m4a  <-  "Vintage" - HoliznaCC0 (freemusicarchive.org, CC0 1.0)
+cafe.m4a  <-  "Morning Coffee" - HoliznaCC0 (freemusicarchive.org, CC0 1.0)
+encasa.m4a  <-  "Glad To Be Stuck Inside" - HoliznaCC0 (freemusicarchive.org, CC0 1.0)
+otono.m4a  <-  "Autumn" - HoliznaCC0 (freemusicarchive.org, CC0 1.0)
+ventana.m4a  <-  "Static" - HoliznaCC0 (freemusicarchive.org, CC0 1.0)
+suave.m4a  <-  "Softly" - Loyalty Freak Music (freemusicarchive.org, CC0 1.0)
+sol.m4a  <-  "Funshine" - Kevin MacLeod (FreePD.com, CC0 1.0)
+rosa.m4a  <-  "Pickled Pink" - Kevin MacLeod (FreePD.com, CC0 1.0)
+groove.m4a  <-  "Funkeriffic" - Kevin MacLeod (FreePD.com, CC0 1.0)
+tren.m4a  <-  "Love Train" - Loyalty Freak Music (freemusicarchive.org, CC0 1.0)
+brisa.m4a  <-  "Sweet Sun" - Loyalty Freak Music (freemusicarchive.org, CC0 1.0)
+isla.m4a  <-  "Be Jammin" - Alexander Nakarada (FreePD.com, CC0 1.0)
+epopeya.m4a  <-  "Epic Blockbuster 2" - Rafael Krux (FreePD.com, CC0 1.0)
+batalla.m4a  <-  "Epic Boss Battle" - FreePD (FreePD.com, CC0 1.0)
+heroe.m4a  <-  "Heroic Adventure" - FreePD (FreePD.com, CC0 1.0)
+accion.m4a  <-  "Hit N Smash" - FreePD (FreePD.com, CC0 1.0)
+final.m4a  <-  "Final Step" - Rafael Krux (FreePD.com, CC0 1.0)
+teclas.m4a  <-  "Lovely Piano Song" - FreePD (FreePD.com, CC0 1.0)
+estrellas.m4a  <-  "Shining Stars" - FreePD (FreePD.com, CC0 1.0)
+estudio.m4a  <-  "Study And Relax" - Kevin MacLeod (FreePD.com, CC0 1.0)
+atardecer.m4a  <-  "Martini Sunset" - FreePD (FreePD.com, CC0 1.0)
+
+FUENTES / FONTS: SIL Open Font License 1.1 o Apache 2.0 (Google Fonts).
