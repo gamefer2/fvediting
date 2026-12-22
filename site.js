@@ -89,8 +89,21 @@ const mobDlg = document.getElementById('mobDialog');
 function openDlg(d) { if (d && d.showModal) { if (!d.open) d.showModal(); return true; } return false; }
 [macDlg, mobDlg].forEach(d => d && d.addEventListener('click', e => { if (e.target === d) d.close(); }));
 document.querySelectorAll('a[data-link="descarga"]').forEach(a => a.addEventListener('click', e => {
-  if (isMobile ? openDlg(mobDlg) : isMac ? openDlg(macDlg) : false) e.preventDefault();
+  if (isMobile) { e.preventDefault(); location.href = 'app/'; return; }
+  if (isMac ? openDlg(macDlg) : false) e.preventDefault();
 }));
+// app movil: videos por idioma, pasos por telefono y barra fija
+document.querySelectorAll('[data-pc]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDlg(mobDlg); }));
+const mvVids = document.querySelectorAll('.mv-vid');
+function mvPick() { mvVids.forEach(v => { const b = 'app/v/' + v.dataset.mv + '_' + lang; if (v.dataset.now === b) return; v.dataset.now = b; v.poster = b + '.jpg'; v.src = b + '.mp4'; }); }
+document.addEventListener('fv-lang', mvPick); mvPick();
+mvVids.forEach(v => v.addEventListener('play', () => mvVids.forEach(o => { if (o !== v) o.pause(); })));
+function mvOs(os) { document.querySelectorAll('[data-mvos]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mvos === os))); document.querySelectorAll('[data-mvp]').forEach(p => { p.hidden = p.dataset.mvp !== os; }); }
+document.querySelectorAll('[data-mvos]').forEach(b => b.addEventListener('click', () => mvOs(b.dataset.mvos)));
+if (/iPhone|iPad|iPod/.test(ua) || (isMobile && /Macintosh/.test(ua))) mvOs('ios');
+const mobBar = document.getElementById('mobBar');
+if (mobBar && isMobile) { const f = () => mobBar.classList.toggle('on', scrollY > innerHeight * .8); addEventListener('scroll', f, { passive: true }); f(); }
+document.querySelectorAll('[data-app]').forEach(a => a.addEventListener('click', () => FVM.track('StartTrial', { content_name: 'app_movil_' + a.dataset.app, value: 0, currency: 'USD' })));
 // "Tambien para Mac / Windows" debajo de los botones
 document.querySelectorAll('.alt-dl').forEach(p => {
   if (isMobile) { p.hidden = true; return; }
