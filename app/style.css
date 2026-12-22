@@ -108,3 +108,5 @@ dialog h2{margin:0 44px 10px 0;font-size:19px}dialog>p{color:var(--mute);margin-
 .demo b{display:block;font:600 21px/1.2 var(--display);margin-bottom:6px}.demo small{display:block;color:#fff;font-size:15px;line-height:1.4}
 .demo em{display:flex;align-items:center;justify-content:center;gap:8px;font:600 17px/1 var(--display);background:#fff;color:var(--blue);border-radius:16px;min-height:54px;margin-top:16px}.demo em svg{width:22px;height:22px}
 .outs .big.blue{margin:14px 0 10px}.how{margin-bottom:12px}
+
+.exbar{background:var(--card,#fff);border:1px solid var(--line,#d8e2f2);border-radius:20px;padding:16px;margin-bottom:14px}.exbar b{display:block;font:600 18px/1.25 var(--display)}.exbar p{margin:4px 0 12px;font-size:15px;line-height:1.4}.exbar .ib2{width:100%;justify-content:center}
