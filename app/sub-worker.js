@@ -13,7 +13,7 @@ onmessage = async ({ data }) => {
       name = model;
     }
     postMessage({ stage: 'listen' });
-    const r = await pipe(pcm, { language: lang, task: 'transcribe', return_timestamps: 'word', chunk_length_s: 30, stride_length_s: pcm.length > 29 * 16000 ? 5 : 0 });
+    const r = await pipe(pcm, { language: lang, task: 'transcribe', return_timestamps: 'word', max_new_tokens: Math.ceil(Math.min(30, pcm.length / 16000) * 7) + 24, chunk_length_s: 30, stride_length_s: pcm.length > 29 * 16000 ? 5 : 0 });
     const end = pcm.length / 16000; let last = 0; const words = [];
     for (const c of r.chunks || []) {
       const t = c.text.trim(); if (!t || /^[\[(♪*].*|.*[\])♪*]$/.test(t) || !/[\p{L}\p{N}]/u.test(t)) continue;
