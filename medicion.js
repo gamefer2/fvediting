@@ -13,7 +13,7 @@ const GOOGLE_LABELS = {StartTrial: 'fBZwCMi75M4dEL2f67hF', InitiateCheckout: '',
 
 // X (Twitter): el ID del píxel (en X Ads > Herramientas > Administrador de eventos) y el ID de cada evento (tw-XXXX-YYYY).
 const X_PIXEL_ID = 'rnvjn';
-const X_EVENTS = {StartTrial: 'tw-rnvjn-rnvjq', InitiateCheckout: '', Purchase: 'tw-rnvjn-rnvjt'};
+const X_EVENTS = {StartTrial: 'tw-rnvjn-rnvjq', InitiateCheckout: '', Purchase: 'tw-rnvjn-rnvjt', UsaApp: 'tw-rnvjn-roamn'};
 
 window.FVM = (() => {
   const meta = /^\d{6,20}$/.test(META_PIXEL_ID);
@@ -74,7 +74,7 @@ window.FVM = (() => {
     box.setAttribute('aria-label', 'Cookies');
     box.innerHTML =
       '<p><span lang="es">Usamos cookies para medir nuestros anuncios.</span><span lang="en">We use cookies to measure our ads.</span><span lang="pt">Usamos cookies para medir nossos anúncios.</span><span lang="fr">Nous utilisons des cookies pour mesurer nos publicités.</span><span lang="de">Wir verwenden Cookies, um unsere Werbung zu messen.</span> ' +
-      '<a href="privacidad.html"><span lang="es">Privacidad</span><span lang="en">Privacy</span><span lang="pt">Privacidade</span><span lang="fr">Confidentialité</span><span lang="de">Datenschutz</span></a></p>' +
+      '<a href="/privacidad.html"><span lang="es">Privacidad</span><span lang="en">Privacy</span><span lang="pt">Privacidade</span><span lang="fr">Confidentialité</span><span lang="de">Datenschutz</span></a></p>' +
       '<div class="consent-btns"><button type="button" class="btn small" data-consent="no"><span lang="es">Rechazar</span><span lang="en">Decline</span><span lang="pt">Recusar</span><span lang="fr">Refuser</span><span lang="de">Ablehnen</span></button>' +
       '<button type="button" class="btn small primary" data-consent="yes"><span lang="es">Aceptar</span><span lang="en">Accept</span><span lang="pt">Aceitar</span><span lang="fr">Accepter</span><span lang="de">Akzeptieren</span></button></div>';
     box.querySelectorAll('[data-consent]').forEach(b => b.addEventListener('click', () => {
