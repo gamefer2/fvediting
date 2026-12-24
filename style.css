@@ -465,3 +465,12 @@ html[data-lang=es] .mob-bar span[lang=es],html[data-lang=en] .mob-bar span[lang=
 .is-mob .hero{order:-5}.is-mob .movil{order:-4}.is-mob #un-clic{order:-3}.is-mob #anuncio{order:-2}.is-mob #edita{order:-1}
 html:not(.is-mob) #anuncio{background:linear-gradient(180deg,#0a1a3c 0%,var(--night) 30%,#0a1a3c 100%);padding-top:72px}
 html:not(.is-mob) .fevi-sec + .movil{border-top:1px solid #d6e2fb}
+
+/* novedades 3.8 */
+.nov{padding:84px 0 20px;background:var(--paper)}
+.nov h2{font:700 clamp(30px,3.6vw,46px)/1.08 var(--display);letter-spacing:-.03em;margin-bottom:34px}
+.nov-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:30px 56px}
+.nov-list li{border-top:2px solid var(--signal);padding-top:16px}
+.nov-list h3{font:650 20px/1.25 var(--display);margin:0 0 6px}
+.nov-list p{margin:0;color:var(--mute);font-size:17px}
+@media (max-width:640px){.nov{padding:60px 0 8px}.nov-list{grid-template-columns:1fr;gap:22px}}
