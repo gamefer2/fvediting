@@ -1,8 +1,8 @@
 {
- "version": "3.7.0",
+ "version": "3.8.0",
  "url": "https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-Setup.exe",
  "instalador": "https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-Setup.exe",
- "notas_es": "Ventana propia sin navegador, 5 idiomas (español, inglés, alemán, portugués y francés), proyecto por partes en un solo video, «Mi estilo» que aprende cómo editas, formato XML para Premiere y DaVinci, editar todo con un clic y sin límites al agregar videos.",
- "notas_en": "Its own window without a browser, 5 languages (Spanish, English, German, Portuguese and French), multi-part projects in one video, \"My style\" that learns how you edit, XML format for Premiere and DaVinci, one-click editing and no limits when adding videos.",
+ "notas_es": "Línea de tiempo sencilla y completa con zoom y ondas de sonido, cortes visibles en la vista previa, XML para otros editores junto a tu video sin duplicarlo, barra espaciadora solo para reproducir y pausar, y guardado de proyectos más seguro.",
+ "notas_en": "Simple and full timeline with zoom and sound waves, cuts shown in the preview, XML for other editors next to your video without duplicating it, space bar only for play and pause, and safer project saving.",
  "mac": "https://fveditingstudio.com/"
 }
