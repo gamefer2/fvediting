@@ -249,6 +249,7 @@ if (device && !reduce && matchMedia('(pointer:fine)').matches) {
 
 // ------------------------------------------------------------------ historia: el video se edita al bajar
 const frame = document.querySelector('.frame'), clip = document.querySelector('.clip'), tl = document.querySelector('.timeline');
+const clipV = document.querySelector('.clip-v'); let lastWho = -1;
 const steps = [...document.querySelectorAll('.step')], railDots = [...document.querySelectorAll('.readout .rail i')];
 const tAfter = document.querySelector('.t-after'), capEl = document.querySelector('.cap span'), head = document.querySelector('.tl-head');
 // línea de tiempo con huecos de silencio
@@ -328,7 +329,12 @@ function render(sub) {
   }
   // vertical con el encuadre siguiendo a quien habla
   frame.classList.toggle('tall', s >= 3);
-  frame.style.setProperty('--fx', sub < .5 || s === 4 ? '30%' : '70%');
+  const who = s < 3 ? -1 : sub < .5 || s === 4 ? 0 : 1;       // la toma vertical: primero habla una persona y luego la otra
+  if (who !== lastWho) {
+    if (who < 0) clipV.pause();
+    else { clipV.currentTime = who ? 9.6 : 1.2; clipV.play().catch(() => {}); }
+    lastWho = who;
+  }
   frame.classList.toggle('finished', s === 4 && sub > .35);
 }
 function tick(now) {
@@ -347,7 +353,7 @@ if ('IntersectionObserver' in window) {
   new IntersectionObserver(es => es.forEach(e => {
     visible = e.isIntersecting;
     if (visible) { stageEl.classList.add('in'); clip.play().catch(() => {}); }
-    else clip.pause();
+    else { clip.pause(); clipV.pause(); lastWho = -2; }
   }), {threshold: .3}).observe(stageEl);
 } else { visible = true; stageEl.classList.add('in'); }
 addEventListener('scroll', () => requestAnimationFrame(onScrollTop), {passive: true});
