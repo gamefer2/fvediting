@@ -493,4 +493,4 @@ html:not(.is-mob) .fevi-sec + .movil{border-top:1px solid #d6e2fb}
 .promo-on[data-lang="es"] .ad-sil{display:block}
 .ad-sil + .ad{padding-top:56px}
 .is-mob .ad-sil{order:-1}
-@media (max-width:760px){.ad-player[data-only="h"]{width:100%;aspect-ratio:16/9}.ad-sil{padding-top:56px}}
+@media (max-width:760px){.ad-sil{padding-top:56px}}
