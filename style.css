@@ -474,3 +474,16 @@ html:not(.is-mob) .fevi-sec + .movil{border-top:1px solid #d6e2fb}
 .nov-list h3{font:650 20px/1.25 var(--display);margin:0 0 6px}
 .nov-list p{margin:0;color:var(--mute);font-size:17px}
 @media (max-width:640px){.nov{padding:60px 0 8px}.nov-list{grid-template-columns:1fr;gap:22px}}
+
+/* aviso del código FV2027: se apaga solo el 26 de enero de 2027 */
+.promo,.promo-note{display:none}
+.promo-on .promo{display:block;background:var(--signal);color:#fff;font-size:15px;line-height:1.35}
+.promo-on .top.solid .promo{display:none}
+.promo .wrap{display:flex;align-items:center;justify-content:center;gap:18px;padding:8px 0}
+.promo .btn{background:#fff;border-color:#fff;color:#0a1a3a;flex:none}
+.cod{letter-spacing:.03em;white-space:nowrap}
+.promo .cod{background:rgba(6,15,36,.32);padding:2px 8px;border-radius:7px}
+.promo-on .hero{padding-top:160px}
+.promo-on .promo-note{display:block;font-size:14px;line-height:1.45;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:rgba(47,111,228,.14)}
+@media (max-width:640px){.promo .wrap{gap:12px;justify-content:space-between}.promo-on .promo{font-size:13.5px}.promo .btn.small{padding:8px 11px;font-size:13px;white-space:normal;max-width:112px;text-align:center;line-height:1.2;justify-content:center}}
+@media (max-width:640px){.hero-in{grid-template-columns:minmax(0,1fr)}html[data-lang="de"] .hero h1{font-size:min(3.2rem,12.2vw)}}

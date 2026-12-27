@@ -80,6 +80,18 @@ document.querySelectorAll('[data-link]').forEach(a => {
   if (url.startsWith('https://apps.microsoft.com/')) { a.target = '_blank'; a.rel = 'noopener'; }
 });
 
+// ------------------------------------------------------------------ código FV2027 (1 mes de Pro gratis)
+// Dodo no acepta el código dentro del enlace: el botón de Pro lo copia para pegarlo en la página de pago.
+if (document.documentElement.classList.contains('promo-on')) {
+  document.querySelectorAll('a[data-promo]').forEach(b => b.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector('.plan[data-plan="pro"]').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'center'});
+  }));
+  document.querySelectorAll('a[data-link="compra_pro"]').forEach(b => b.addEventListener('click', () => {
+    try { navigator.clipboard.writeText('FV2027').catch(() => {}); } catch (e) {}
+  }));
+}
+
 // ------------------------------------------------------------------ descarga segun el equipo
 const ua = navigator.userAgent || '';
 const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);  // los iPad dicen "Macintosh"
