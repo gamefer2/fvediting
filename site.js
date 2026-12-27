@@ -368,9 +368,10 @@ document.querySelectorAll('.ad-player').forEach(box => {
   const narrow = matchMedia('(max-width: 760px)');
   const WORD = {es: ['Reproducir', 'Pausar'], en: ['Play', 'Pause'], pt: ['Reproduzir', 'Pausar'], fr: ['Lire', 'Pause'], de: ['Abspielen', 'Pause']};
   let near = false, inView = false, held = reduce;   // held: lo pausó la persona, o pidió menos movimiento
-  const AD_LANGS = ['es', 'en', 'pt', 'fr', 'de'];
+  const AD_LANGS = ['es', 'en', 'pt', 'fr', 'de'], only = box.dataset.langs && box.dataset.langs.split(' ');   // data-langs: idiomas en los que ya existe el video
   function pick() {                                   // elige el archivo según el ancho de la pantalla y el idioma
     if (!near) return;
+    if (only) { box.hidden = !only.includes(lang); if (box.hidden) { v.pause(); return; } }
     const k = narrow.matches ? 'v' : 'h';
     const l = AD_LANGS.includes(lang) ? lang : 'en', tail = l === 'es' ? '' : '_' + l;   // español: anuncio_h.mp4; los demás: anuncio_h_en.mp4…
     box.dataset.shape = k;
