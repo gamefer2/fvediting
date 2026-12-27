@@ -376,7 +376,7 @@ document.querySelectorAll('.ad-player').forEach(box => {
     const l = AD_LANGS.includes(lang) ? lang : 'en', tail = l === 'es' || solo ? '' : '_' + l;   // español: anuncio_h.mp4; los demás: anuncio_h_en.mp4…
     box.dataset.shape = k;
     v.poster = `media/${base}_${k}${tail}.jpg?v=4`;
-    if (v.dataset.now !== k + l) { v.dataset.now = k + l; v.src = `media/${base}_${k}${tail}.mp4?v=4`; run(); }
+    if (v.dataset.now !== k + l) { v.dataset.now = k + l; v.src = `media/${base}_${k}${tail}.mp4?v=5`; run(); }
   }
   function run() { if (inView && !held && v.dataset.now) v.play().catch(() => {}); else v.pause(); }
   function paint() {

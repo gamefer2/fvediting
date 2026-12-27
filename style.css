@@ -496,3 +496,6 @@ html:not(.is-mob) .fevi-sec + .movil{border-top:1px solid #d6e2fb}
 .ad-sil + .ad{padding-top:56px}
 .is-mob .ad-sil{order:-1}
 @media (max-width:760px){.ad-sil{padding-top:56px}}
+/* 30 días gratis: .p30 se ve durante la promoción y .p7 vuelve sola el 26 de enero de 2027 */
+.promo-on .p7,html:not(.promo-on) .p30{display:none!important}
+.cod2{white-space:nowrap}
