@@ -487,3 +487,10 @@ html:not(.is-mob) .fevi-sec + .movil{border-top:1px solid #d6e2fb}
 .promo-on .promo-note{display:block;font-size:14px;line-height:1.45;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:rgba(47,111,228,.14)}
 @media (max-width:640px){.promo .wrap{gap:12px;justify-content:space-between}.promo-on .promo{font-size:13.5px}.promo .btn.small{padding:8px 11px;font-size:13px;white-space:normal;max-width:112px;text-align:center;line-height:1.2;justify-content:center}}
 @media (max-width:640px){.hero-in{grid-template-columns:minmax(0,1fr)}html[data-lang="de"] .hero h1{font-size:min(3.2rem,12.2vw)}}
+
+/* video de silencios con el código FV2027: solo en español y mientras dure la promoción */
+.ad-sil{display:none;padding:72px 0 24px}
+.promo-on[data-lang="es"] .ad-sil{display:block}
+.ad-sil + .ad{padding-top:56px}
+.is-mob .ad-sil{order:-1}
+@media (max-width:760px){.ad-player[data-only="h"]{width:100%;aspect-ratio:16/9}.ad-sil{padding-top:56px}}
