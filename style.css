@@ -492,7 +492,7 @@ html:not(.is-mob) .fevi-sec + .movil{border-top:1px solid #d6e2fb}
 
 /* video de silencios con el código FV2027: solo en español y mientras dure la promoción */
 .ad-sil{display:none;padding:72px 0 24px}
-.promo-on[data-lang="es"] .ad-sil{display:block}
+.promo-on .ad-sil{display:block}
 .ad-sil + .ad{padding-top:56px}
 .is-mob .ad-sil{order:-1}
 @media (max-width:760px){.ad-sil{padding-top:56px}}

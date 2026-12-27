@@ -1,8 +1,8 @@
 {
- "version": "3.8.0",
+ "version": "3.9.0",
  "url": "https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-Setup.exe",
  "instalador": "https://github.com/gamefer2/fvediting/releases/latest/download/FVEditingStudio-Setup.exe",
- "notas_es": "Línea de tiempo sencilla y completa con zoom y ondas de sonido, cortes visibles en la vista previa, XML para otros editores junto a tu video sin duplicarlo, barra espaciadora solo para reproducir y pausar, y guardado de proyectos más seguro.",
- "notas_en": "Simple and full timeline with zoom and sound waves, cuts shown in the preview, XML for other editors next to your video without duplicating it, space bar only for play and pause, and safer project saving.",
+ "notas_es": "VTuber: tu personaje habla con tu voz. Cambia el tono de voz de cada pista. Los cortes a mano ya no borran el análisis. Agranda el video y la línea de tiempo arrastrando. Exporta solo el audio, y un aviso suena al terminar.",
+ "notas_en": "VTuber: your character talks with your voice. Change the voice pitch of each track. Manual cuts no longer clear the analysis. Drag to make the video and the timeline bigger. Export only the audio, and a sound plays when it finishes.",
  "mac": "https://fveditingstudio.com/"
 }

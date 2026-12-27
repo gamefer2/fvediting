@@ -35,10 +35,9 @@ function setLang(next) {
   const pickEl = document.getElementById('langPick'); if (pickEl) pickEl.value = next;
   const t = document.querySelector(`meta[name="title-${next}"]`);
   if (t) document.title = t.content;
-  // videos: solo hay español e inglés
-  const v = next === 'es' ? 'es' : 'en';
+  // videos: el del idioma elegido; si no existe, el de inglés
   document.querySelectorAll('video.langvid').forEach(el => {
-    const src = el.dataset[v], poster = el.dataset['poster' + v.toUpperCase()[0] + v.slice(1)];
+    const v = el.dataset[next] ? next : 'en', src = el.dataset[v], poster = el.dataset['poster' + v.toUpperCase()[0] + v.slice(1)];
     if (poster) el.poster = poster;
     if (!el.getAttribute('src') || !el.src.endsWith(src)) {
       const auto = el.autoplay;
@@ -107,7 +106,7 @@ document.querySelectorAll('a[data-link="descarga"]').forEach(a => a.addEventList
 // app movil: videos por idioma, pasos por telefono y barra fija
 document.querySelectorAll('[data-pc]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDlg(mobDlg); }));
 const mvVids = document.querySelectorAll('.mv-vid');
-function mvPick() { mvVids.forEach(v => { const b = 'app/v/' + v.dataset.mv + '_' + lang; if (v.dataset.now === b) return; v.dataset.now = b; v.poster = b + '.jpg?v=2'; v.src = b + '.mp4?v=2'; }); }
+function mvPick() { mvVids.forEach(v => { const b = 'app/v/' + v.dataset.mv + '_' + lang; if (v.dataset.now === b) return; v.dataset.now = b; v.poster = b + '.jpg?v=3'; v.src = b + '.mp4?v=3'; }); }
 document.addEventListener('fv-lang', mvPick); mvPick();
 mvVids.forEach(v => v.addEventListener('play', () => mvVids.forEach(o => { if (o !== v) o.pause(); })));
 function mvOs(os) { document.querySelectorAll('[data-mvos]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mvos === os))); document.querySelectorAll('[data-mvp]').forEach(p => { p.hidden = p.dataset.mvp !== os; }); }
@@ -372,11 +371,11 @@ document.querySelectorAll('.ad-player').forEach(box => {
   const AD_LANGS = ['es', 'en', 'pt', 'fr', 'de'];
   function pick() {                                   // elige el archivo según el ancho de la pantalla y el idioma
     if (!near) return;
-    const solo = base === 'silencios', k = narrow.matches ? 'v' : 'h';   // silencios: solo hay español
-    const l = AD_LANGS.includes(lang) ? lang : 'en', tail = l === 'es' || solo ? '' : '_' + l;   // español: anuncio_h.mp4; los demás: anuncio_h_en.mp4…
+    const k = narrow.matches ? 'v' : 'h';
+    const l = AD_LANGS.includes(lang) ? lang : 'en', tail = l === 'es' ? '' : '_' + l;   // español: anuncio_h.mp4; los demás: anuncio_h_en.mp4…
     box.dataset.shape = k;
-    v.poster = `media/${base}_${k}${tail}.jpg?v=4`;
-    if (v.dataset.now !== k + l) { v.dataset.now = k + l; v.src = `media/${base}_${k}${tail}.mp4?v=5`; run(); }
+    v.poster = `media/${base}_${k}${tail}.jpg?v=6`;
+    if (v.dataset.now !== k + l) { v.dataset.now = k + l; v.src = `media/${base}_${k}${tail}.mp4?v=6`; run(); }
   }
   function run() { if (inView && !held && v.dataset.now) v.play().catch(() => {}); else v.pause(); }
   function paint() {
@@ -446,7 +445,7 @@ document.querySelectorAll('button.copy').forEach(b => b.addEventListener('click'
   const v = document.querySelector('.fevivid'); if (!v) return;
   const box = v.closest('.fevi-player'), snd = box.querySelector('.fevi-snd');
   const mq = matchMedia('(max-width: 640px)');
-  const pick = () => { const k = mq.matches ? 'v' : 'h', l = ['es', 'en', 'pt', 'fr', 'de'].includes(lang) ? lang : 'en', tail = l === 'es' ? '' : '_' + l; if (v.dataset.now === k + l) return; v.dataset.now = k + l; v.poster = `media/fevi_${k}${tail}.jpg?v=3`; v.src = `media/fevi_${k}${tail}.mp4?v=3`; v.play().catch(() => {}); };
+  const pick = () => { const k = mq.matches ? 'v' : 'h', l = ['es', 'en', 'pt', 'fr', 'de'].includes(lang) ? lang : 'en', tail = l === 'es' ? '' : '_' + l; if (v.dataset.now === k + l) return; v.dataset.now = k + l; v.poster = `media/fevi_${k}${tail}.jpg?v=4`; v.src = `media/fevi_${k}${tail}.mp4?v=4`; v.play().catch(() => {}); };
   pick(); mq.addEventListener ? mq.addEventListener('change', pick) : mq.addListener(pick);
   document.addEventListener('fv-lang', pick);
   snd.addEventListener('click', () => { v.muted = !v.muted; box.classList.toggle('sound', !v.muted); if (v.paused) v.play().catch(() => {}); });
