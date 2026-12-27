@@ -107,7 +107,7 @@ document.querySelectorAll('a[data-link="descarga"]').forEach(a => a.addEventList
 // app movil: videos por idioma, pasos por telefono y barra fija
 document.querySelectorAll('[data-pc]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openDlg(mobDlg); }));
 const mvVids = document.querySelectorAll('.mv-vid');
-function mvPick() { mvVids.forEach(v => { const b = 'app/v/' + v.dataset.mv + '_' + lang; if (v.dataset.now === b) return; v.dataset.now = b; v.poster = b + '.jpg'; v.src = b + '.mp4'; }); }
+function mvPick() { mvVids.forEach(v => { const b = 'app/v/' + v.dataset.mv + '_' + lang; if (v.dataset.now === b) return; v.dataset.now = b; v.poster = b + '.jpg?v=2'; v.src = b + '.mp4?v=2'; }); }
 document.addEventListener('fv-lang', mvPick); mvPick();
 mvVids.forEach(v => v.addEventListener('play', () => mvVids.forEach(o => { if (o !== v) o.pause(); })));
 function mvOs(os) { document.querySelectorAll('[data-mvos]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mvos === os))); document.querySelectorAll('[data-mvp]').forEach(p => { p.hidden = p.dataset.mvp !== os; }); }
@@ -369,8 +369,8 @@ document.querySelectorAll('.ad-player').forEach(box => {
     const solo = base === 'silencios', k = narrow.matches ? 'v' : 'h';   // silencios: solo hay español
     const l = AD_LANGS.includes(lang) ? lang : 'en', tail = l === 'es' || solo ? '' : '_' + l;   // español: anuncio_h.mp4; los demás: anuncio_h_en.mp4…
     box.dataset.shape = k;
-    v.poster = `media/${base}_${k}${tail}.jpg?v=3`;
-    if (v.dataset.now !== k + l) { v.dataset.now = k + l; v.src = `media/${base}_${k}${tail}.mp4?v=3`; run(); }
+    v.poster = `media/${base}_${k}${tail}.jpg?v=4`;
+    if (v.dataset.now !== k + l) { v.dataset.now = k + l; v.src = `media/${base}_${k}${tail}.mp4?v=4`; run(); }
   }
   function run() { if (inView && !held && v.dataset.now) v.play().catch(() => {}); else v.pause(); }
   function paint() {
